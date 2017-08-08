@@ -64,7 +64,7 @@ directory to make sure they are set whenever candi is run.
 A common obstacle during installation is that many cluster systems utilize
 Intel's MKL library as an implementation of the BLAS/LAPACK routines.
 candi can automatically configure the packages that depend on this
-implementation, if it is told to do so. To this purpose modify the
+implementation, if it is told to do so. To this end modify the
 corresponding section of the ``candi.cfg`` file in the candi
 directory. It should contain the following lines:
 
@@ -93,8 +93,8 @@ support and have therefore kept ASPECT compatible to older compilers in line
 with the implementations of deal.II (see also
 https://github.com/dealii/dealii/wiki/Frequently-Asked-Questions#does-dealii-require-c11-support).
 Note however, that Trilinos and deal.II already dropped support for
-non-C++11 compilers in their newest releases and development version
-respectively. Therefore, you will have to use specific versions of Trilinos
+non-C++11 compilers in Trilinos 12.0 and deal.II 9.0. 
+Therefore, you will have to use specific versions of Trilinos
 and deal.II to compile ASPECT with a non-C++11 conform compiler. We
 recommend using Trilinos 11.10.1, and deal.II 8.5.0 that both support older
 compilers.
