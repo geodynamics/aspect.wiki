@@ -1,3 +1,13 @@
+## Authors
+
+D. Sarah Stamps <dstamps@ucla.edu>
+
+and Jonathan Perry-Houts <jperryh2@uoregon.edu>
+
+updated from previous document by Eric Heien published on October 9, 2014
+
+## Instructions
+
 Setting up ASPECT on TACC Stampede is much easier than on previous systems since
 most of the necessary libraries are already correctly installed and configured. Following all
 the instructions in this document should allow you to start running ASPECT within 30
