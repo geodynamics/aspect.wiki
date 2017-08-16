@@ -18,6 +18,8 @@ Also, please note that most parts of this document have changed since the previo
 version. Even if you have set up ASPECT before, please follow all sections of this document
 to make sure your current setup has all necessary updates.
 
+All steps of this instructions are included in an [installation script](files/install/aspect-setup_stampede.sh) that can execute the commands automatically.
+
 
 ## Account 
 
@@ -55,7 +57,7 @@ mkdir $HOME/Downloads/
 ``` 
 
 Download a copy of trilinos from http://www.trilinos.org. When creating this document we used 
- trilinos-11.12.1-Source.tar because it is a known working version for the dealii-8.2.1 
+ trilinos-11.12.1-Source.tar because it is a known working version for the dealii-8.5.0 
  version we install. You can use other trilinos versions, but doing so requires updating 
  the script aspect-setup.sh with the version you choose.
 
