@@ -1,5 +1,3 @@
-# Installation FAQ
-
 On this page we collect instructions on how to install ASPECT on special systems on which the recommended approach in the manual fails. In case your installation fails, and your case is not covered on this page, please follow our instructions on how to raise an issue in [CONTRIBUTING.md](https://github.com/geodynamics/aspect/blob/master/CONTRIBUTING.md) and if you solved a problem that is not mentioned in this FAQ, we appreciate any addition to this wiki.
 
 ### Installation without internet access:
