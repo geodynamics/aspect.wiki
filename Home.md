@@ -3,7 +3,7 @@ This is a place to collect commonly useful information about the ASPECT geodynam
 
 ## Special Installation instructions
 
-In case the default instructions in the manual do not work, these are workarounds to common problems:
+In case the default instructions in the [manual](http://www.math.clemson.edu/~heister/manual.pdf) do not work, these are workarounds to common problems:
 
 - [Installation FAQ](Installation-FAQ)
 - [Installation on MacOS](Installing-and-running-ASPECT-on-Mac-OS-X)
