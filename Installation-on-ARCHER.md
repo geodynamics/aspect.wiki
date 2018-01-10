@@ -7,7 +7,7 @@ Written 10th January 2018
 # Instructions
 Setting up ASPECT on ARCHER requires a number of hours. It is best setup using submit scripts to run on the appropriate nodes. As a result, an account to a project is required for this setup. 
 
-The ARCHER support staff has made a number of submit scripts available. The zip file of the folder can be found [here](https://1drv.ms/u/s!AidYRxMMm5C1lAAMYeLMsZ4ZTNmX). Below will go through the different files within it and how they are used.
+The ARCHER support staff has made a number of submit scripts available. The zip file of the folder can be found [here at https://github.com/heronphi/Archer_dealii_aspect_install](https://github.com/heronphi/Archer_dealii_aspect_install). Below will go through the different files within it and how they are used.
 
 The instructions below utilize deal.ii 8.5.1 - in order for deal.ii to be compatible with ARCHER a number of changes have been made. If a newer version of deal.ii is required, please get in contact and another setup can be obtained. 
 
@@ -351,6 +351,5 @@ aprun -n 24 -N 24  ../aspect example.prm
 # Help
 
 This setup was graciously made by Mark at the Archer support staff. Any queries on the build can be made to philip.j.heron@durham.ac.uk 
-
 
 
