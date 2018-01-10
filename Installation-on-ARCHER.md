@@ -1,12 +1,13 @@
 # Author
 Philip Heron and ARCHER support staff.  
 Email:  philip.j.heron@durham.ac.uk 
+
 Written 10th January 2018
 
 # Instructions
 Setting up ASPECT on ARCHER requires a number of hours. It is best setup using submit scripts to run on the appropriate nodes. As a result, an account to a project is required for this setup. 
 
-The ARCHER support staff has made a number of submit scripts available. The zip file of the folder can be found here. Below will go through the different files within it and how they are used.
+The ARCHER support staff has made a number of submit scripts available. The zip file of the folder can be found [here](https://1drv.ms/u/s!AidYRxMMm5C1lAAMYeLMsZ4ZTNmX). Below will go through the different files within it and how they are used.
 
 The instructions below utilize deal.ii 8.5.1 - in order for deal.ii to be compatible with ARCHER a number of changes have been made. If a newer version of deal.ii is required, please get in contact and another setup can be obtained. 
 
@@ -134,7 +135,7 @@ export CRAYPE_LINK_TYPE=dynamic
 . master.sh 
 ```
 
-**Please note – it is important to execute this script as it is written. Please use “.[space]master.sh” and not ./master.sh, or anything else. **
+**Please note – it is important to execute this script as it is written. Please use “.[space]master.sh” and not ./master.sh, or anything else.**
 
 The unpacking, patches, and configures will take about 40 minutes. However, then the build job will then take 2 hours. 
 
@@ -167,8 +168,42 @@ as above, this is .[space]modules.sh
 Check the module loaded are the same as that shown in point 4 in the deal.ii install. 
 
 ```
-module list 
-
+module list
+Currently Loaded Modulefiles:
+  1) modules/3.2.10.6
+  2) eswrap/1.3.3-1.020200.1280.0
+  3) switch/1.0-1.0502.60522.1.61.ari
+  4) craype-network-aries
+  5) craype-ivybridge
+  6) craype/2.5.10
+  7) pbs/12.2.401.141761
+  8) cray-mpich/7.5.5
+  9) packages-archer
+ 10) bolt/0.6
+ 11) nano/2.2.6
+ 12) leave_time/1.3.0
+ 13) quickstart/1.0
+ 14) ack/2.14
+ 15) xalt/0.6.0
+ 16) epcc-tools/6.0
+ 17) gcc/5.3.0
+ 18) cray-libsci/16.11.1
+ 19) udreg/2.3.2-1.0502.10518.2.17.ari
+ 20) ugni/6.0-1.0502.10863.8.29.ari
+ 21) pmi/5.0.12
+ 22) dmapp/7.0.1-1.0502.11080.8.76.ari
+ 23) gni-headers/4.0-1.0502.10859.7.8.ari
+ 24) xpmem/0.1-2.0502.64982.5.3.ari
+ 25) dvs/2.5_0.9.0-1.0502.2188.1.116.ari
+ 26) alps/5.2.4-2.0502.9774.31.11.ari
+ 27) rca/1.0.0-2.0502.60530.1.62.ari
+ 28) atp/2.1.0
+ 29) PrgEnv-gnu/5.2.82
+ 30) cmake/3.5.2
+ 31) cray-hdf5-parallel/1.10.0.1
+ 32) cray-netcdf-hdf5parallel/4.4.1.1
+ 33) cray-tpsl/17.04.1
+ 34) cray-trilinos/12.8.1.0 
 ```
 
 2.	Before ASPECT is built, the environment needs to be set so that dynamic linking can occur: 
@@ -190,6 +225,75 @@ git clone --recursive https://github.com/geodynamics/aspect.git
 ```
 cd aspect
 cmake -DDEAL_II_DIR=/work/A99/A99/username/deal_ii/build . 
+
+-- ====================================================
+-- ============ Configuring ASPECT ====================
+-- ====================================================
+-- Found deal.II version 8.5.1 at '/work/A99/A99/username/deal_ii/build/lib/cmake/deal.II'
+-- Using ASPECT_USE_PETSC = 'OFF'
+-- The C compiler identification is GNU 5.3.0
+-- The CXX compiler identification is GNU 5.3.0
+-- Cray Programming Environment 2.5.10 C
+-- Check for working C compiler: /opt/cray/craype/2.5.10/bin/cc
+-- Check for working C compiler: /opt/cray/craype/2.5.10/bin/cc -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Cray Programming Environment 2.5.10 CXX
+-- Check for working CXX compiler: /opt/cray/craype/2.5.10/bin/CC
+-- Check for working CXX compiler: /opt/cray/craype/2.5.10/bin/CC -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Setting up test project, see tests/setup_tests.log for details.
+-- Performing Test HAVE_DLOPEN
+-- Performing Test HAVE_DLOPEN - Success
+-- Enabling dynamic loading of plugins from the input file
+-- Looking for include file link.h
+-- Looking for include file link.h - found
+-- Enabling checking of compatible deal.II library when loading plugins
+-- Autopilot invoked
+###
+#
+#  Project  aspect  set up with  deal.II-8.5.1  found at
+#      /work/A99/A99/username/deal_ii/build
+#
+#  CMAKE_BUILD_TYPE:          Debug
+#
+#  You can now run
+#       $ make                - to compile and link the program
+#       $ make run            - to (compile, link and) run the program
+#
+#       $ make debug          - to switch the build type to 'Debug'
+#       $ make release        - to switch the build type to 'Release'
+#
+#       $ make edit_cache     - to change (cached) configuration variables
+#                               and rerun the configure and generate phases of CMake
+#
+#       $ make strip_comments - to strip the source files in this
+#                               directory off the documentation comments
+#       $ make clean          - to remove the generated executable as well as
+#                               all intermediate compilation files
+#       $ make runclean       - to remove all output generated by the program
+#       $ make distclean      - to clean the directory from _all_ generated
+#                               files (includes clean, runclean and the removal
+#                               of the generated build system)
+#       $ make info           - to view this message again
+#
+#  Have a nice day!
+#
+###
+-- Performing Test HAVE_FP_EXCEPTIONS
+-- Performing Test HAVE_FP_EXCEPTIONS - Success
+-- Runtime floating point checks enabled.
+-- Disabling cotire.
+-- Parameter GUI not found: install and provide a hint using -D PARAMETER_GUI_DIR or set -D PARAMETER_GUI_EXECUTABLE directly.
+-- Writing config into detailed.log...
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/A99/A99/username/aspect
 ```
 
 
@@ -212,11 +316,41 @@ make release
 
 Below is an example script for running ASPECT on ARCHER. 
 
+```
+#!/bin/bash
+
+# Example script for an ASPECT job on ARCHER
+
+#PBS -A A993-xacc
+
+#PBS -N test_job
+#PBS -l select=1
+#PBS -l walltime=0:20:00
+
+#PBS -V
+
+# Make sure any symbolic links are resolved to absolute path
+export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+# Change to the directory that the job was submitted from
+cd $PBS_O_WORKDIR
+
+# The loading of the modules is still required – this can be done by 
+# finding the modules script to load. Or simply adding the modules
+# to bash.
+
+. ../../modules.sh &> test_modules.log
+module list >> test_modules.log 2>&1
+
+# Example of an mpi job ran on 24 CPUs 
+
+aprun -n 24 -N 24  ../aspect example.prm
+```
+
 
 # Help
 
-This setup was graciously made by Mark at the Archer support staff. Any queries on the build can be made to Philip.j.heron@durham.ac.uk 
-
+This setup was graciously made by Mark at the Archer support staff. Any queries on the build can be made to philip.j.heron@durham.ac.uk 
 
 
 
