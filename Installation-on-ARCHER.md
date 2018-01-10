@@ -30,7 +30,7 @@ In your work directory, make a deal_ii folder that the build we take place.
    mkdir /work/A99/A99/username/deal_ii
 ```
 
-Copy the contents of the Setup_archer folder into deal_ii – 
+Copy the contents of the _Archer_dealii_aspect_install_ folder into deal_ii – 
 
 ```
 build.pbs			master.sh
@@ -351,5 +351,4 @@ aprun -n 24 -N 24  ../aspect example.prm
 # Help
 
 This setup was graciously made by Mark at the Archer support staff. Any queries on the build can be made to philip.j.heron@durham.ac.uk 
-
 
