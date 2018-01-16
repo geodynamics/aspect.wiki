@@ -314,41 +314,56 @@ make release
 
 # Running ASPECT
 
-Below is an example script for running ASPECT on ARCHER. 
+Running jobs on ARCHER is explained well in the [ARCHER user guide](http://www.archer.ac.uk/documentation/user-guide/batch.php). An example script is given below - it was generated using the package Bolt and is described in [step 5.3 of the user guide](http://www.archer.ac.uk/documentation/user-guide/batch.php#sec-5.3).
+
+The user guide gives an example as such: 
+
+"For example, to generate a job script to run an executable called 'my_prog.x' for 3 hours using 3072 parallel tasks and 12 tasks per compute node, you would use:
 
 ```
-#!/bin/bash
+bolt -n 3072 -N 12 -t 3:0:0 -o my_job.bolt -j my_job -A z01-budget my_prog.x arg1 arg2
+```
 
-# Example script for an ASPECT job on ARCHER
+This generates the job script 'my_job.bolt' with the correct options to run 'my_prog.x' with command line arguments 'arg1' and 'arg2'. The project code against which the job will be charged is specified with the ' -A ' option."
 
-#PBS -A A993-xacc
+In this instance, we want to generate a 64 CPU job for the van-keken-smooth cookbook. If we went into the cookbook folder, which is where we could like to run the van-keken-smooth file, we can generate a script: 
+```
+cd cookbook 
 
-#PBS -N test_job
-#PBS -l select=1
-#PBS -l walltime=0:20:00
+bolt -n 64 -N 12 -t 3:0:0 -o aspect_example.bolt -j Cookbook_1 -A A99-xacc ../aspect van-keken-smooth.prm
+```
 
-#PBS -V
+This generates the file _aspect_example.bolt_
 
-# Make sure any symbolic links are resolved to absolute path
-export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+```
+#!/bin/bash --login
+#
+# Parallel script produced by bolt
+#        Resource: ARCHER (Cray XC30 (24-core per node))
+#    Batch system: PBSPro_select
+#
+# bolt is written by EPCC (http://www.epcc.ed.ac.uk)
+#
+#PBS -l select=6
+#PBS -N Cookbook_1
+#PBS -A n03-durham
+#PBS -l walltime=3:0:0
 
-# Change to the directory that the job was submitted from
+
+# Switch to current working directory
 cd $PBS_O_WORKDIR
 
-# The loading of the modules is still required – this can be done by 
-# finding the modules script to load. Or simply adding the modules
-# to bash.
+# Run the parallel program
+aprun -n 64 -N 12 -S 6 -d 1  ../aspect van-keken-smooth.prm
+```
 
-. ../../modules.sh &> test_modules.log
-module list >> test_modules.log 2>&1
+We can execute the file using qsub: 
 
-# Example of an mpi job ran on 24 CPUs 
-
-aprun -n 24 -N 24  ../aspect example.prm
+```
+qsub aspect_example.bolt
 ```
 
 
 # Help
 
 This setup was graciously made by Mark at the Archer support staff. Any queries on the build can be made to philip.j.heron@durham.ac.uk 
-
