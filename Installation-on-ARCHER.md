@@ -326,11 +326,11 @@ bolt -n 3072 -N 12 -t 3:0:0 -o my_job.bolt -j my_job -A z01-budget my_prog.x arg
 
 _This generates the job script 'my_job.bolt' with the correct options to run 'my_prog.x' with command line arguments 'arg1' and 'arg2'. The project code against which the job will be charged is specified with the ' -A ' option._
 
-In this instance, we want to generate a 64 CPU job for the van-keken-smooth cookbook. If we went into the cookbook folder, which is where we could like to run the van-keken-smooth file, we can generate a script: 
+In this instance, we want to generate a 72 CPU job lasting 3 hours for the van-keken-smooth cookbook. If we went into the cookbook folder, which is where we could like to run the van-keken-smooth file, we can generate a script: 
 ```
 cd cookbook 
 
-bolt -n 64 -N 12 -t 3:0:0 -o aspect_example.bolt -j Cookbook_1 -A A99-xacc ../aspect van-keken-smooth.prm
+bolt -n 72 -N 12 -t 3:0:0 -o aspect_example.bolt -j Cookbook_1 -A A99-xacc ../aspect van-keken-smooth.prm
 ```
 
 This generates the file _aspect_example.bolt_
@@ -346,7 +346,7 @@ This generates the file _aspect_example.bolt_
 #
 #PBS -l select=6
 #PBS -N Cookbook_1
-#PBS -A n03-durham
+#PBS -A A99-xacc
 #PBS -l walltime=3:0:0
 
 
@@ -354,7 +354,7 @@ This generates the file _aspect_example.bolt_
 cd $PBS_O_WORKDIR
 
 # Run the parallel program
-aprun -n 64 -N 12 -S 6 -d 1  ../aspect van-keken-smooth.prm
+aprun -n 72 -N 12 -S 6 -d 1  ../aspect van-keken-smooth.prm
 ```
 
 We can execute the file using qsub: 
