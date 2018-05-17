@@ -18,3 +18,19 @@ You first need to obtain an XSEDE account at http://portal.xsede.org/. If you ne
 
 ## Installation with deal.II candi
 
+The most straightforward method to build ASPECT's key dependencies (deal.II, Trilinos, p4est) is via the candi package, which builds and installs these packages on most Linux-based systems.To speed up the installation significantly we will also use a Skylake development node, which provides access to 48 cores.
+
+1. After logging into Stampede2, start by going to the "Work" directory and making a series of folders.
+
+```
+cd $WORK 
+mkdir software 
+cd software 
+mkdir candi 
+cd candi
+```
+2. Start a session on an interactive Skylake development node
+```
+idev -p skx-dev -N 1 -n 48 -m 120
+```
+Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes for the interactive session. Note that your account will be charged based on the length of the session, rather than the requested total number of minutes.
