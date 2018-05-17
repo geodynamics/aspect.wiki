@@ -1,3 +1,6 @@
+## Update
+***Please note that Stampede is no longer in service and has been replaced with Stampede2. Please see the page [Installation on TACC Stampede2](Compiling-and-Running-ASPECT-on-TACC-Stampede2) for instructions of to build and run ASPECT on Stampede2.***
+
 ## Authors
 
 D. Sarah Stamps <dstamps@ucla.edu>
