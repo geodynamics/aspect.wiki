@@ -8,4 +8,5 @@ In case the default instructions in the [manual](http://www.math.clemson.edu/~he
 - [Installation FAQ](Installation-FAQ)
 - [Installation on MacOS](Installing-and-running-ASPECT-on-Mac-OS-X)
 - [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede)
+- [Installation on TACC Stampede2](Compiling-and-Running-ASPECT-on-TACC-Stampede2)
 - [Installation on ARCHER (UK)](Installation-on-ARCHER)
