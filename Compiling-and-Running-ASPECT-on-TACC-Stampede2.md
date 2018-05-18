@@ -68,3 +68,8 @@ PACKAGES="${PACKAGES} once:zlib"
 MKL=ON
 MKL_DIR=$MKLROOT/lib/intel64
 ```
+5. Install deal.II 8.5.1
+
+```
+./candi.sh -j 48 --prefix="$WORK"/stampede2/software/candi/install/
+```
