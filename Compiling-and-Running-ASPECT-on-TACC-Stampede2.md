@@ -38,12 +38,19 @@ idev -p skx-dev -N 1 -n 48 -m 120
 ```
 Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes for the interactive session. Note that your account will be charged based on the length of the session, rather than the requested total number of minutes.
 
-3. Load the required modules
+3. Load the required modules and set environment variables.
 
 ```
 module unload python intel
 module load cmake/3.7.1 gcc/7.1.0 impi/17.0.3 mkl/17.0.4 python/2.7.13
+export FC=/opt/intel/compilers_and_libraries_2017.4.196/linux/mpi/intel64/bin/mpif90
 ```
-If you only plan on using ASPECT on Stampede2, consider adding these commands to your $\sim$/.bashrc file.
+If you only plan on using ASPECT on Stampede2, consider adding these commands to your .bashrc file.
 
-4. 
+4. Download and configure candi for deal.II version 8.5.1
+
+```
+git clone https://github.com/dealii/candi.git
+cd candi
+```
+Next, replace the contents of candi.cfg with the following file: 
