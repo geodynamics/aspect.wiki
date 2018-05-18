@@ -53,4 +53,18 @@ If you only plan on using ASPECT on Stampede2, consider adding these commands to
 git clone https://github.com/dealii/candi.git
 cd candi
 ```
-Next, replace the contents of candi.cfg with the following file: 
+Next, edit (or add) specific lines in candi.cfg as follows:
+```
+DEAL_CONFOPTS="-D DEAL_II_FORCE_BUNDLED_THREADS=ON"
+
+PACKAGES="${PACKAGES} once:zlib"
+
+#PACKAGES="${PACKAGES} once:opencascade"
+#PACKAGES="${PACKAGES} once:parmetis"
+
+#PACKAGES="${PACKAGES} once:petsc"
+#PACKAGES="${PACKAGES} once:slepc"
+
+MKL=ON
+MKL_DIR=$MKLROOT/lib/intel64
+```
