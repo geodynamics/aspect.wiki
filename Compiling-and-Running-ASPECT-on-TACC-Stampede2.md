@@ -44,6 +44,8 @@ Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes f
 module unload python intel
 module load cmake/3.7.1 gcc/7.1.0 impi/17.0.3 mkl/17.0.4 python/2.7.13
 export FC=/opt/intel/compilers_and_libraries_2017.4.196/linux/mpi/intel64/bin/mpif90
+export CC="${TACC_IMPI_BIN}"/mpicc 
+export CXX="${TACC_IMPI_BIN}"/mpicxx
 ```
 If you only plan on using ASPECT on Stampede2, consider adding these commands to your .bashrc file.
 
@@ -68,8 +70,28 @@ PACKAGES="${PACKAGES} once:zlib"
 MKL=ON
 MKL_DIR=$MKLROOT/lib/intel64
 ```
-5. Install deal.II 8.5.1
+5. Install deal.II 8.5.1 (~ 30 minutes)
 
 ```
 ./candi.sh -j 48 --prefix="$WORK"/stampede2/software/candi/install/
 ```
+
+6. Dowload, configure and install ASPECT version 2.0
+
+Download:
+```
+cd ../ 
+git clone https://github.com/geodynamics/aspect.git
+cd aspect
+git checkout -b aspect-2.0 origin/aspect-2.0
+```
+Configure and install:
+```
+cmake \
+  -DDEAL_II_DIR="${WORK}"/software/candi/install/deal.II-v8.5.1/lib/cmake \ 
+  -DCMAKE_INSTALL_PREFIX="${WORK}"/software/aspect/ \
+  -DCMAKE_BUILD_TYPE=Release .
+
+make -j48
+```
+
