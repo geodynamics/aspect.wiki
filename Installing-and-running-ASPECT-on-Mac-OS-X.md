@@ -21,7 +21,7 @@ CMake is a cross-platform, open-source build system that can be downloaded from 
   /Applications/CMake.app/Contents/bin/cmake
 ```
 
-### 3. [Dowload](https://www.dealii.org/download.html) and [install](https://github.com/dealii/dealii/wiki/MacOSX) the parallel deal.II. 
+### 3. [Dowload](https://www.dealii.org/download.html) and [install](https://github.com/dealii/dealii/wiki/MacOSX) deal.II. 
 
 Open the downloaded disk image, and drag deal.II.app into the Applications folder.
  To start the deal.II app, double click the icon in the Applications folder or use the open command:
