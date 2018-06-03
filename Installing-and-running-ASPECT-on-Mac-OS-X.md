@@ -1,4 +1,7 @@
-OS X has some eccentricities which can complicate installation of ASPECT. Currently the easiest and most reliable way to run ASPECT under Mac OS X Mavericks (10.9), Yosemite (10.10) and El Capitan (10.11) is to install and run the binary package for deal.II. The step-by-step process is described in detail, with screenshots, [here](https://wiki.geodynamics.org/_media/software:aspect:aspect_yosemite_20150529.pdf).
+OS X has some eccentricities which can complicate installation of ASPECT. Currently the easiest and most reliable way to run the current version of ASPECT (2.0 and development branch) under Mac OS X Yosemite (10.10), El Capitan (10.11), Sierra (10.12) and High Sierra (10.13) is to install and run the binary package for deal.II. 
+
+The most recent deal.II binary package (version 9.0) is only compatible with OS X 10.13
+
 
 
 ### 1. Install Xcode from the app store. 
@@ -9,6 +12,8 @@ You might need to install the command line tools. Open a terminal and make sure 
 ```
 
 to install the tools.
+
+If that command does not work, you will need to create a free apple developer account (typically linked to iCloud account) and download the command line tool package (.dmg file) from the [apple developer website](https://developer.apple.com). At this website go to the "Account" link at the top right of the page, login and download the command tool package from the "Download Tools" link.
 
 ### 2. Install Cmake. 
 CMake is a cross-platform, open-source build system that can be downloaded from http://www.cmake.org.  After installation of CMake.app, the terminal command for cmake will be
