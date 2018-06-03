@@ -1,7 +1,6 @@
 OS X has some eccentricities which can complicate installation of ASPECT. Currently the easiest and most reliable way to run the current version of ASPECT (2.0 and development branch) under Mac OS X Yosemite (10.10), El Capitan (10.11), Sierra (10.12) and High Sierra (10.13) is to install and run the binary package for deal.II. 
 
-The most recent deal.II binary package (version 9.0) is only compatible with OS X 10.13
-
+The most recent [deal.II binary package](https://www.dealii.org/download.html) (version 9.0) is only compatible with OS X 10.13, [while older versions](https://github.com/dealii/dealii/releases) (8.5.1 and 8.5.0) can run on OS X 10.10-10.12. Likewise, there may be issues installing older deal.II binaries on OS X 10.13 and we strongly recommend using the most recent deal.II release.
 
 
 ### 1. Install Xcode from the app store. 
@@ -22,11 +21,7 @@ CMake is a cross-platform, open-source build system that can be downloaded from 
   /Applications/CMake.app/Contents/bin/cmake
 ```
 
-### 3. Download and install the parallel deal.II. 
-This is the binary package for Mac OS .dmg file.
-```
-  open  https://github.com/dealii/dealii/releases/download/v8.5.0/dealii-8.5.0-brew.dmg
-```
+### 3. [Dowload](https://www.dealii.org/download.html) and [install](https://github.com/dealii/dealii/wiki/MacOSX) the parallel deal.II. 
 
 Open the downloaded disk image, and drag deal.II.app into the Applications folder.
  To start the deal.II app, double click the icon in the Applications folder or use the open command:
@@ -44,7 +39,7 @@ To ensure the correct compilers are picked up when configuring ASPECT, add the f
   export OMPI_CC=clang
 ```
 
-### 4. Download  the  ASPECT source from the git repository.
+### 4. Download the  ASPECT source from the git repository.
 
 ```
   cd $HOME/src
