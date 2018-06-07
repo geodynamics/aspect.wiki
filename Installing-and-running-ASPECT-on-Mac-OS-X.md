@@ -12,7 +12,7 @@ You might need to install the command line tools. Open a terminal and make sure 
 
 to install the tools.
 
-If that command does not work, you will need to create a free apple developer account (typically linked to iCloud account) and download the command line tool package (.dmg file) from the [apple developer website](https://developer.apple.com). At this website go to the "Account" link at the top right of the page, login and download the command tool package from the "Download Tools" link.
+If that command does not work, you will need to create a free apple developer account (typically linked to an iCloud account) and download the command line tool package (.dmg file) from the [apple developer website](https://developer.apple.com). At this website go to the "Account" link at the top right of the page, login and download the command tool package from the "Download Tools" link.
 
 ### 2. Install Cmake. 
 CMake is a cross-platform, open-source build system that can be downloaded from http://www.cmake.org.  After installation of CMake.app, the terminal command for cmake will be
@@ -100,8 +100,7 @@ Part of the displayed messages should include something like:
 ```
   bash-3.2$ make
   Scanning dependencies of target aspect
-  [  0%] Building CXX object CMakeFiles/aspect.dir/source/adiabatic_conditions/initial_profile.cc.o
-  [  0%] Building CXX object CMakeFiles/aspect.dir/source/adiabatic_conditions/interface.cc.o
+  [  0%] Building CXX object CMakeFiles/aspect.dir/source/adiabatic_conditions/ascii_data.cc.o
   ...
   Linking CXX executable aspect
   [100%] Built target aspect
@@ -117,11 +116,24 @@ To compile the optimized version:
   make release 
 ```
 
-- Run make test
+Alternatively, one can configure ASPECT to build the optimized version before running `make` with: 
+```
+  cmake -DCMAKE_BUILD_TYPE=Release .
+```
+
+- After ASPECT has been compile successfully, check to make sure the basic test works with the command:
 
 ```
   make test
 ```
+
+The entire test suite can then be run with
+
+```
+  make setup_tests
+  make test
+``` 
+
 
 ### 6. Run ASPECT.
 
@@ -137,7 +149,8 @@ To check quickly whether you are running  ASPECT on the  deal.II.app terminal, c
 
 ```
   bash-3.2$ which mpirun
-  /Applications/deal.II.app/Contents/Resources/opt/openmpi-1.6.5/bin/mpirun
+  /Applications/deal.II-8.5-brew.app/Contents/Resources/brew/bin/mpirun
+  bash-3.2$ 
 ```
 
 ### 7. Build ASPECT as an Xcode project.
