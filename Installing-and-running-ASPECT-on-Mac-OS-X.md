@@ -24,20 +24,46 @@ CMake is a cross-platform, open-source build system that can be downloaded from 
 ### 3. [Dowload](https://www.dealii.org/download.html) and [install](https://github.com/dealii/dealii/wiki/MacOSX) deal.II. 
 
 Open the downloaded disk image, and drag deal.II.app into the Applications folder.
- To start the deal.II app, double click the icon in the Applications folder or use the open command:
+ To start the deal.II app, double click the icon in the Applications folder or use the open command as shown in the example below.
 
 ```
-  open /Applications/deal.II.app
+  open /Applications/deal.II-8.5-brew.app
 ```
 
-deal.II app opens a terminal window and displays a deal.II message. deal.II.app will install all required libraries for ASPECT (p4est, parMeTiS, and Trilinos) and will include the environment variables needed to use these libraries.
-
-To ensure the correct compilers are picked up when configuring ASPECT, add the following lines to your `~/.profile` or `~/.bash\_profile`:
+deal.II app opens a terminal window and displays a deal.II message.
 
 ```
-  export OMPI_CXX=clang++
-  export OMPI_CC=clang
+        ______           _  _____ _____
+        |  _  \         | ||_   _|_   _|
+        | | | |___  __ _| |  | |   | |
+        | | | / _ \/ _| | |  | |   | |
+        | |/ /  __/ (_| | |__| |_ _| |_
+        |___/ \___|\__,_|_(_)___/ \___/
+
+This is a shell with PATHs and ${EXTERNAL_LIB}_DIR setup to work with Deal.II.
+All external libraries are located in 
+
+    /Applications/deal.II-8.5-brew.app/Contents/Resources/brew/
+
+If you are new to Deal.II you probably want to have a look at
+
+    /Applications/deal.II-8.5-brew.app/Contents/Resources/examples/
+
+For more information please visit the project website:
+
+http://www.dealii.org
+
+If you want to set up your daily Terminal to work with deal.II, add
+these lines to your ~/.profile file (the first line turns off this message):
+
+   export DEAL_II_CONF_SILENT=ON
+   . /Applications/deal.II-8.5-brew.app/Contents/Resources/share/deal.II/dealii.conf
+
+bash-3.2$ 
 ```
+
+The deal.II terminal window contains all of the required libraries for ASPECT (deal.II, p4est, Trilinos) and also automatically sets the correct environment variables for these libraries and the compilers.
+
 
 ### 4. Download the  ASPECT source from the git repository.
 
