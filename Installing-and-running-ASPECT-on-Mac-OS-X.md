@@ -67,8 +67,9 @@ The deal.II terminal window contains all of the required libraries for ASPECT (d
 
 ### 4. Download the  ASPECT source from the git repository.
 
+Within the deal.II terminal window `cd` to the folder where you would like to install ASPECT and the clone it from the main repository or your own forked repository
+
 ```
-  cd $HOME/src
   git clone https://github.com/geodynamics/aspect.git
 ```
 
@@ -78,17 +79,20 @@ If you wish to use Xcode as your IDE it is recommended to skip to step 7 below. 
 
 Note: if you are not using Xcode (see step 7 below), you **MUST** *build* and *run* ASPECT in the terminal window started by deal.II, rather than in the Terminal app.
 
-
-- Go to the  directory where you wish to install ASPECT  and run the following commands:
+- Go into the cloned ASPECT repository and configure ASPECT with cmake:
 
 ```
+  cd aspect
   cmake .
 ```
 
-This should display something like:
+Part of the displayed messages should include something like:
 
 ```
-  Project aspect set up with  deal.II-8.4.1  found at /Applications/deal.II.app/Contents/Resources
+#  Project  aspect  set up with  deal.II-8.5.0  found at
+#      /Applications/deal.II-8.5-brew.app/Contents/Resources
+#
+#  CMAKE_BUILD_TYPE:          Debug
 ```
 
 - Run make:
