@@ -47,15 +47,15 @@ export FC=/opt/intel/compilers_and_libraries_2017.4.196/linux/mpi/intel64/bin/mp
 export CC="${TACC_IMPI_BIN}"/mpicc 
 export CXX="${TACC_IMPI_BIN}"/mpicxx
 ```
-If you only plan on using ASPECT on Stampede2, consider adding these commands to your .bashrc file.
+If you plan on continuously using ASPECT on Stampede2, consider adding the commands above to the `.bashrc` file in your home folder $HOME.
 
-4. Download and configure candi for deal.II version 8.5.1
+4. Download and configure candi for deal.II version 9.0.0
 
 ```
 git clone https://github.com/dealii/candi.git
 cd candi
 ```
-Next, edit (or add) specific lines in candi.cfg as follows:
+Next, search for and edit (or add) the specific lines in `candi.cfg` as follows:
 ```
 DEAL_CONFOPTS="-D DEAL_II_FORCE_BUNDLED_THREADS=ON"
 
@@ -70,7 +70,7 @@ PACKAGES="${PACKAGES} once:zlib"
 MKL=ON
 MKL_DIR=$MKLROOT/lib/intel64
 ```
-5. Install deal.II 8.5.1 (~ 30 minutes)
+5. Install deal.II 9.0.0 (~ 30 minutes)
 
 ```
 ./candi.sh -j 48 --prefix="$WORK"/stampede2/software/candi/install/
