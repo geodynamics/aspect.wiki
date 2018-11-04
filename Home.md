@@ -13,3 +13,4 @@ Below are detailed installation instructions for specific platforms or clusters:
 - [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede)
 - [Installation on TACC Stampede2](Compiling-and-Running-ASPECT-on-TACC-Stampede2)
 - [Installation on ARCHER (UK)](Installation-on-ARCHER)
+- [Installation on Abel (Oslo)](Installation-on-Abel)
