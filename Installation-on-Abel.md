@@ -3,9 +3,10 @@
 John Naliboff <jbnaliboff@ucdavis.edu>, Axel Rosén and Björn Heyn.
 
 ## Overview
-Setting up and running ASPECT on Abel is quite straightforward as a precompiled version of both ASPECT and deal.II v9.0.0 can be loaded as a module. For further information on Abel please refer to the [Abel information page](https://www.uio.no/english/services/it/research/hpc/abel/)
+Setting up and running ASPECT on Abel is quite straightforward as a precompiled version of both ASPECT and deal.II v9.0.0 can be loaded as a module. For further information on Abel please refer to the [Abel information page](https://www.uio.no/english/services/it/research/hpc/abel/).
 
 Graphical results of ASPECT scaling tests run on Able are available through the [CIG code scaling page](https://geodynamics.org/cig/dev/xsede-resources/code-scaling/), while the raw results are available on the [ASPECT performance statistics repository](https://github.com/gassmoeller/aspect-performance-statistics).
+
 ## Account 
 
 You first need to obtain an an account on Abel, which is available to researchers in Norway through Notur or through the university of Oslo. For more information, see Abel's [Getting Access page](https://www.uio.no/english/services/it/research/hpc/abel/help/access/). 
