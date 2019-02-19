@@ -1,12 +1,13 @@
 ## Authors
 
 John Naliboff <jbnaliboff@ucdavis.edu>
+Rene Gassmoeller <rene.gassmoeller@mailbox.org>
 
 Portions of the text and formatting below were taken directly from the instructions for [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede) written by Sarah Stamps, Jonathan Perry-Houts and Eric Heien.
 
 
 ## Overview
-Setting up ASPECT on TACC Stampedes is much easier than on previous systems since most of the necessary libraries are already correctly installed and configured. Following all the instructions in this document should allow you to start running ASPECT within 30-60 minutes. For further information on Stampede2 you can also refer to the user guide at https://portal.tacc.utexas.edu/user-guides/stampede2.
+Setting up ASPECT on TACC Stampede2 is much easier than on previous systems since most of the necessary libraries are already correctly installed and configured. Following all the instructions in this document should allow you to start running ASPECT within 30-60 minutes. For further information on Stampede2 you can also refer to the user guide at https://portal.tacc.utexas.edu/user-guides/stampede2.
 
 Please note that many parts of the documentation have changed from the instructions on the original Stampede. Even if you have set up ASPECT before, please follow all sections of this document to make sure your current setup is installed and configured correctly.
 
@@ -28,8 +29,6 @@ The most straightforward method to build ASPECT's key dependencies (deal.II, Tri
 cd $WORK 
 mkdir software 
 cd software 
-mkdir candi 
-cd candi
 ```
 2. Start a session on an interactive Skylake development node
 
@@ -43,7 +42,7 @@ Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes f
 ```
 module unload python intel
 module load cmake/3.7.1 gcc/7.1.0 impi/17.0.3 mkl/17.0.4 python/2.7.13
-export FC=/opt/intel/compilers_and_libraries_2017.4.196/linux/mpi/intel64/bin/mpif90
+export FC="${TACC_IMPI_BIN}"/mpif90
 export CC="${TACC_IMPI_BIN}"/mpicc 
 export CXX="${TACC_IMPI_BIN}"/mpicxx
 ```
@@ -73,25 +72,31 @@ MKL_DIR=$MKLROOT/lib/intel64
 5. Install deal.II 9.0.0 (~ 30 minutes)
 
 ```
-./candi.sh -j 48 --prefix="$WORK"/stampede2/software/candi/install/
+./candi.sh -j 48 --prefix="$WORK"/software/candi/install/
 ```
 
-6. Dowload, configure and install ASPECT version 2.0
+After the installation has finished, put the following line into your `$HOME/.bashrc` file to let ASPECT know where to find the deal.II installation:
+
+```
+source $WORK/software/candi-install/configuration/enable.sh
+```
+
+Log out and log back in to let the settings take effect (or execute the command in your current shell).
+
+6. Download, configure and install ASPECT version 2.0
 
 Download:
 ```
-cd ../ 
+cd $WORK/software 
 git clone https://github.com/geodynamics/aspect.git
 cd aspect
 git checkout -b aspect-2.0 origin/aspect-2.0
 ```
 Configure and install:
 ```
-cmake \
-  -DDEAL_II_DIR="${WORK}"/software/candi/install/deal.II-v8.5.1/lib/cmake \ 
-  -DCMAKE_INSTALL_PREFIX="${WORK}"/software/aspect/ \
-  -DCMAKE_BUILD_TYPE=Release .
-
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=Release .
 make -j48
 ```
 
