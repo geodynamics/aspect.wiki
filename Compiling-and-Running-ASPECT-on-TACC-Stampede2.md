@@ -1,6 +1,7 @@
 ## Authors
 
 John Naliboff <jbnaliboff@ucdavis.edu>
+
 Rene Gassmoeller <rene.gassmoeller@mailbox.org>
 
 Portions of the text and formatting below were taken directly from the instructions for [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede) written by Sarah Stamps, Jonathan Perry-Houts and Eric Heien.
