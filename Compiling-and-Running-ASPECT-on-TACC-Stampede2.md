@@ -65,6 +65,8 @@ PACKAGES="${PACKAGES} once:zlib"
 #PACKAGES="${PACKAGES} once:petsc"
 #PACKAGES="${PACKAGES} once:slepc"
 
+DEAL_II_VERSION=v9.0.0
+
 MKL=ON
 MKL_DIR=$MKLROOT/lib/intel64
 ```
