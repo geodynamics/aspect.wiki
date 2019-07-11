@@ -14,13 +14,47 @@ Some notes:
 
 Installation steps:
 -------------------
+
+modules:
+```
+module reset
+module load intel/18.0.5
+```
+
 **1. candi**
 
-
+```
+cd $SCRATCH
+git clone https://github.com/dealii/candi.git
+cd candi
+echo "MKL=ON" >>candi.cfg
+echo "MKL_DIR=$MKLROOT/lib/intel64" >>candi.cfg
+./candi.sh -j 50 --packages="once:p4est once:trilinos" -p $SCRATCH/libs
+```
 
 **2. deal.II**
 
+```
+. $SCRATCH/libs/configuration/enable.sh
+cd $SCRATCH
+git clone https://github.com/dealii/dealii.git
+mkdir deal-build
+cd deal-build
+CC=mpicc CXX=mpicxx cmake \
+      -D DEAL_II_WITH_MPI=ON \
+      -D DEAL_II_CXX_FLAGS="-march=native" \
+      -D DEAL_II_WITH_64BIT_INDICES=ON \
+      -D DEAL_II_COMPONENT_EXAMPLES=OFF \
+      -D CMAKE_INSTALL_PREFIX=`pwd`/install  \
+      ../dealii
+make -j 50 install
+```
+
 **3. ASPECT**
+
+```
+TODO
+```
 
 Running:
 --------
