@@ -19,6 +19,8 @@ modules:
 ```
 module reset
 module load intel/18.0.5
+
+echo "module load intel/18.0.5" >$SCRATCH/enable.sh
 ```
 
 **1. candi**
@@ -30,6 +32,7 @@ cd candi
 echo "MKL=ON" >>candi.cfg
 echo "MKL_DIR=$MKLROOT/lib/intel64" >>candi.cfg
 ./candi.sh -j 50 --packages="once:p4est once:trilinos" -p $SCRATCH/libs
+echo ". $SCRATCH/libs/configuration/enable.sh" >>$SCRATCH/enable.sh
 ```
 
 **2. deal.II**
@@ -48,13 +51,24 @@ CC=mpicc CXX=mpicxx cmake \
       -D CMAKE_INSTALL_PREFIX=`pwd`/install  \
       ../dealii
 make -j 50 install
+echo "export DEAL_II_DIR=`pwd`/install" >>$SCRATCH/enable.sh
 ```
 
 **3. ASPECT**
 
 ```
-TODO
+. $SCRATCH/enable.sh
+git clone https://github.com/geodynamics/aspect.git
+mkdir aspect-build
+cd aspect-build
+cmake ../aspect
+make release
+make -j 50
 ```
 
 Running:
 --------
+
+```
+ibrun -n 32 ./aspect bla.prm
+```
