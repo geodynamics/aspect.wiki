@@ -6,10 +6,10 @@ For details see the
 [Frontera User Guide](https://portal.tacc.utexas.edu/user-guides/frontera)
 
 Some notes:
+- to connect: ``ssh your-tacc-user-id@frontera.tacc.utexas.edu``
+- Do not work/compile on the login node, but submit an interactive job: ``idev -m 120``
 - currently only $SCRATCH works, not $WORK.
 - running binaries with MPI does not work (hang) unless you use ``ibrun``, for example``ibrun -n X ./aspect``
-- to connect: ``ssh your-tacc-user-id@frontera.tacc.utexas.edu``
-- interactive job to compile: ``idev -m 120``
 - intel 19.0.5 compilers have difficulties with CXX17, https://github.com/dealii/dealii/issues/8755 so we work around it.
 
 Installation steps:
@@ -20,7 +20,7 @@ modules:
 module reset
 module load cmake intel/19.0.5 impi/19.0.5
 
-echo "module load cmake intel/19.0.5 impi/19.0.5" >$SCRATCH/enable.sh
+echo "module reset;module load cmake intel/19.0.5 impi/19.0.5" >$SCRATCH/enable.sh
 ```
 
 **1. candi**
