@@ -10,7 +10,7 @@ Some notes:
 - running binaries with MPI does not work (hang) unless you use ``ibrun``, for example``ibrun -n X ./aspect``
 - to connect: ``ssh your-tacc-user-id@frontera.tacc.utexas.edu``
 - interactive job to compile: ``idev -m 120``
-- intel 19.0.4 compilers cause problems on large (1000+ ranks), so we use 18 for now.
+- intel 19.0.5 compilers have difficulties with CXX17, https://github.com/dealii/dealii/issues/8755 so we work around it.
 
 Installation steps:
 -------------------
@@ -18,9 +18,9 @@ Installation steps:
 modules:
 ```
 module reset
-module load intel/18.0.5
+module load cmake intel/19.0.5 impi/19.0.5
 
-echo "module load intel/18.0.5" >$SCRATCH/enable.sh
+echo "module load cmake intel/19.0.5 impi/19.0.5" >$SCRATCH/enable.sh
 ```
 
 **1. candi**
@@ -46,6 +46,7 @@ cd deal-build
 CC=mpicc CXX=mpicxx cmake \
       -D DEAL_II_WITH_MPI=ON \
       -D DEAL_II_CXX_FLAGS="-march=native" \
+      -D DEAL_II_WITH_CXX17=OFF \
       -D DEAL_II_WITH_64BIT_INDICES=ON \
       -D DEAL_II_COMPONENT_EXAMPLES=OFF \
       -D CMAKE_INSTALL_PREFIX=`pwd`/install  \
