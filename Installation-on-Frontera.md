@@ -73,3 +73,13 @@ Running:
 ```
 ibrun -n 32 ./aspect bla.prm
 ```
+
+Jobs
+----
+
+check the queue, submit a job, cancel a job:
+```
+squeue -u <username>
+sbatch <script>
+scancel <id>
+```
