@@ -70,6 +70,8 @@ module add mkl/2019.0
 module add intel/19.0.4
 ```
 
+Also add these lines to your `~/.bashrc` file to ensure the correct modules are always loaded. 
+
 To set the correct environment variables for openmpi, type the following: 
 
 ```
@@ -157,3 +159,53 @@ make -j<N>
 ```
 
 (where N is again the amount of cores you would like to use for this). Hoorah! You now have compiled aspect! 
+
+## Running aspect 
+
+You can now run aspect directly in the `build` folder by typing 
+
+```
+./aspect <INPUTFILE>
+```
+
+However, you probably don't want to run aspect in the build folder and you may want to use the resources of the cluster. This is, after all, why you have gone through the trouble of installing it on ARC in the first place. 
+
+Below is an example of a submission script `run.sh` to run the first cookbook described in the manual 'convection in a 2D box' on 2 cores. You can run this script from any folder in which you would like to get your output (take care that the file paths are correct):  
+
+```
+# Run from the current directory and with current environment
+#$ -cwd -V
+
+# Ask for some time (hh:mm:ss max of 48:00:00)
+#$ -l h_rt=00:15:00
+
+# Ask for some cores (that know how to talk to each other; in this case, ask for 2 cores)
+#$ -pe ib 2
+
+# Run the job
+mpirun /nobackup/<USERNAME>/home/aspect/build/aspect /nobackup/<USERNAME>/home/aspect/cookbooks/convection-box.prm
+```
+
+Alternatively, you can ask for nodes instead of cores. In this case, remove the line about the cores, and replace it with
+
+```
+#$ -l nodes=1
+```
+
+to request one node. Each node on ARC4 has 40 cores and a maximum memory of 192 Gb. You can specify the amount of memory by typing: 
+
+```
+#$ -l h_vmem=2G
+```
+
+In this example you request 2Gb.
+
+To submit this job to the batch system, type: 
+
+```
+qsub run.sh
+```
+
+## Help 
+
+If you have any additional questions on installing or running aspect on ARC in Leeds, please e-mail to <i.vanzelst@leeds.ac.uk>.
