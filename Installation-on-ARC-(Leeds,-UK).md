@@ -70,6 +70,15 @@ module add mkl/2019.0
 module add intel/19.0.4
 ```
 
+**For ARC3 users**, there are different modules and some are not uploaded automatically when logging in:
+
+```
+module swap openmpi/2.0.2 openmpi/2.1.3
+module add mkl/2018.2
+module swap intel/17.0.1 intel/18.0.2
+module add cmake/3.7.2
+```
+
 Also add these lines to your `~/.bashrc` file to ensure the correct modules are always loaded. 
 
 To set the correct environment variables for openmpi, type the following: 
@@ -105,6 +114,11 @@ and execute candi by running
 
 ```
 ./candi.sh -p -j<N> /nobackup/<USERNAME>/home/libraries/
+```
+
+**For ARC3 users**, this needs to be:
+```
+./candi.sh -j<N> -p /nobackup/<USERNAME>/home/libraries/
 ```
 
 You can substitute N by the number of cores you want to use for compiling and installing these libraries. From experience: use more than one, because it takes ages otherwise. 
