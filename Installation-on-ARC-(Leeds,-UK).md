@@ -1,6 +1,6 @@
 ## Authors 
 
-Iris van Zelst (<i.vanzelst@leeds.ac.uk>)
+Iris van Zelst (<i.vanzelst@leeds.ac.uk>) & Jamie Ward (<eejwa@leeds.ac.uk>)
 
 ## Overview 
 
