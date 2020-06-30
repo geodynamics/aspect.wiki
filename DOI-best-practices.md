@@ -2,7 +2,7 @@ This page lists some best practices for generating DOIs with [Zenodo](https://ze
 
 The document is based on the [deal.II DOI best practices](https://github.com/dealii/dealii/wiki/Code-DOI-best-practices).
 
-To create a new entry at [https://zenodo.org](https://zenodo.org):
+When creating a new entry at [https://zenodo.org](https://zenodo.org):
 - Upload  **all** files e.g. code, CMakeLists, txt, prm, etc. 
 - Include a ``README.md`` file, which will be prominently displayed in the citation. This allows you to link to other material and provide instructions and additional citations. It is recommended to have a short "what is this" section.
 
@@ -12,4 +12,6 @@ _**Once Published, you cannot add or delete files but you will be able to edit t
 - Select _Upload type_ "Software"
 - Fill in the required metadata. We strongly recommend providing _Keywords_, _Version_, and _Funding_ source.
 - Select a _License_. You probably want "open access" and "LGPL 2.1" (this is necessary if you built on existing ASPECT code)
-- Create _Related/alternate identifiers_ for your papers. Add "github.com/geodynamics/aspect" "has this upload as part" if your contribution is also part of ASPECT. Add the DOI of the specific version of ASPECT your files were used with.
+- Create _Related/alternate identifiers_ for your papers. Add "github.com/geodynamics/aspect" "has this upload as part" if your contribution is also part of ASPECT.  Add the DOI of the specific version of ASPECT your files were used with.
+- Remember to credit other _Contributors_ who may have helped with the project.
+- If this is a deposit related to a conference, report, journal article, thesis add the appropriate metadata.
