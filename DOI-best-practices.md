@@ -3,11 +3,9 @@ This page lists some best practices for generating DOIs with [Zenodo](https://ze
 The document is based on the [deal.II DOI best practices](https://github.com/dealii/dealii/wiki/Code-DOI-best-practices).
 
 When creating a new entry at [https://zenodo.org](https://zenodo.org):
-- Upload  **all** files e.g. code, CMakeLists, txt, prm, etc. 
-- Include a ``README.md`` file, which will be prominently displayed in the citation. This allows you to link to other material and provide instructions and additional citations. It is recommended to have a short "what is this" section.
-
-_**Once Published, you cannot add or delete files but you will be able to edit the metadata.**_
-
+- Upload  **all** files including code, CMakeLists.txt, prm files, etc.
+- Include a ``README.md`` file, which will be prominently displayed on the zenodo page. This allows you to link to other material and provide instructions.
+- **Once Published, you cannot add or delete files but you will be able to edit the metadata.** If you need to change files, a new revision will be created (with a different DOI).
 - Add it to the [Computational Infrastructure for Geodynamics](https://zenodo.org/communities/geodynamics) community.
 - Select _Upload type_ "Software"
 - Fill in the required metadata. We strongly recommend providing _Keywords_, _Version_, and _Funding_ source.
