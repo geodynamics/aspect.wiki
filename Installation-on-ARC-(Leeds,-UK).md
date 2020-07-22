@@ -1,6 +1,6 @@
 ## Authors 
 
-Iris van Zelst (<i.vanzelst@leeds.ac.uk>) & Jamie Ward (<eejwa@leeds.ac.uk>)
+Iris van Zelst (<i.vanzelst@leeds.ac.uk>), Jamie Ward (<eejwa@leeds.ac.uk>) & Maeve Murphy Quinlan (<eememq@leeds.ac.uk>).
 
 ## Overview 
 
@@ -129,7 +129,7 @@ At this point, you can test your installation of dealii, if you want, by running
 
 **Trouble shooting candi/dealii/trilinos installation**
 
-A recent update of candi has caused errors when installing dealii and the trilinos package (discussed here on the [Aspect forums](https://community.geodynamics.org/t/trilinos-installation-with-candi-and-mkl-fails/1294)). This issue may now be resolved with new updates to candi, but if you run into problems you might want to follow these additional steps.
+A recent update of candi has caused errors when installing dealii and the trilinos package (discussed here on the [aspect forums](https://community.geodynamics.org/t/trilinos-installation-with-candi-and-mkl-fails/1294)). This issue may now be resolved with new updates to candi, but if you run into problems you might want to follow these additional steps.
 
 Use a different version of candi and change branch:
 
