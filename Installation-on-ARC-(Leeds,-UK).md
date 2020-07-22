@@ -127,6 +127,26 @@ source /nobackup/<USERNAME>/home/libraries/configuration/enable.sh
 
 At this point, you can test your installation of dealii, if you want, by running the example in `/nobackup/<USERNAME>/home/libraries/deal.II-v9.1.1/examples/step-32` In this folder type `cmake . && make` to compile the code. Then run dealii with `mpirun -n 2 ./step-32`. If you get output, you're good! You could also check some of the vtu files to see if the output is reasonable (i.e., not NaN). You don't have to run it for the entirety of the example (that would take a long time and doesn't add anything). 
 
+**Trouble shooting candi/dealii/trilinos installation**
+
+A recent update of candi has caused errors when installing dealii and the trilinos package (discussed here on the [Aspect forums](https://community.geodynamics.org/t/trilinos-installation-with-candi-and-mkl-fails/1294)). This issue may now be resolved with new updates to candi, but if you run into problems you might want to follow these additional steps.
+
+Use a different version of candi and change branch:
+
+```bash
+git clone https://github.com/tjhei/candi.git
+cd candi
+git checkout trilinos_mkl
+```
+
+Edit the `trilinos.package` file in `candi/deal.II-toolchain/packages` to change the version from 12-18-1 to 12-10-1. This can be done by commenting/uncommenting lines with the appropriate version and checksum.
+
+Edit the candi.cfg file to comment out the petsc and slepsc packages.
+
+Edit the lines for MKL and MKL_DIR as described for the normal install. When testing your installation of dealii, the file path will be `/nobackup/<USERNAME>/home/libraries/deal.II-v9.2.0/examples/step-32` instead of `/nobackup/<USERNAME>/home/libraries/deal.II-v9.1.1/examples/step-32`. 
+
+**Installing Aspect**
+
 Okay, so now we finally get to the point: installing aspect! First, you need to download aspect or your fork of the aspect code (recommended if you want to develop or contribute to the development of the aspect code in any way). Go to your home folder on `/nobackup`. To download the development version of aspect directly, you can type
 
 ```
