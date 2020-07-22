@@ -117,7 +117,7 @@ and execute candi by running
 ./candi.sh -j<N> -p /nobackup/<USERNAME>/home/libraries/
 ```
 
-You can substitute <N> with the number of cores you want to use for compiling and installing these libraries. From experience: use more than one, because it takes ages otherwise. 
+You can substitute `<N>` with the number of cores you want to use for compiling and installing these libraries. From experience: use more than one, because it takes ages otherwise. 
 
 When the installation of dealii is complete, you can add the newly installed packages to your environment configuration by adding the following line to your `~/.bashrc` file: 
 
