@@ -4,7 +4,7 @@ Iris van Zelst (<i.vanzelst@leeds.ac.uk>), Jamie Ward (<eejwa@leeds.ac.uk>) & Ma
 
 ## Overview 
 
-ARC (Advanced Research Computing) provides computing resources to researches at the University of Leeds, United Kingdom. There are several systems to choose from as the clusters only have a short life span of 4/5 years. Currently, you can use ARC3 and ARC4, with ARC4 being the newest cluster with the largest remaining lifetime, i.e., we can keep using it for the longest. Therefore, the installation procedures described here are specific for ARC4, but presumably installation on ARC3 would work very similarly. 
+ARC (Advanced Research Computing) provides computing resources to researchers at the University of Leeds, United Kingdom. There are several systems to choose from as the clusters only have a short life span of 4/5 years. Currently, you can use ARC3 and ARC4, with ARC4 being the newest cluster with the largest remaining lifetime, i.e., we can keep using it for the longest. Therefore, the installation procedures described here are specific for ARC4, with additional information for ARC3 where required. 
 
 ## Account 
 
