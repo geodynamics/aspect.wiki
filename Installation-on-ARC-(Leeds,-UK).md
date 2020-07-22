@@ -68,6 +68,7 @@ Load the necessary modules:
 module add openmpi/3.1.4
 module add mkl/2019.0
 module add intel/19.0.4
+module add cmake/3.10.0
 ```
 
 **For ARC3 users**, there are different modules and some are not uploaded automatically when logging in:
@@ -113,15 +114,10 @@ pwd
 and execute candi by running 
 
 ```
-./candi.sh -p -j<N> /nobackup/<USERNAME>/home/libraries/
-```
-
-**For ARC3 users**, this needs to be:
-```
 ./candi.sh -j<N> -p /nobackup/<USERNAME>/home/libraries/
 ```
 
-You can substitute N by the number of cores you want to use for compiling and installing these libraries. From experience: use more than one, because it takes ages otherwise. 
+You can substitute <N> with the number of cores you want to use for compiling and installing these libraries. From experience: use more than one, because it takes ages otherwise. 
 
 When the installation of dealii is complete, you can add the newly installed packages to your environment configuration by adding the following line to your `~/.bashrc` file: 
 
