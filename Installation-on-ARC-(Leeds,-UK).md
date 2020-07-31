@@ -1,6 +1,6 @@
 ## Authors 
 
-Iris van Zelst (<i.vanzelst@leeds.ac.uk>), Jamie Ward (<eejwa@leeds.ac.uk>) & Maeve Murphy Quinlan (<eememq@leeds.ac.uk>).
+Iris van Zelst (<i.vanzelst@leeds.ac.uk>) & Jamie Ward (<eejwa@leeds.ac.uk>) & Maeve Murphy Quinlan (<eememq@leeds.ac.uk>).
 
 ## Overview 
 
@@ -9,6 +9,26 @@ ARC (Advanced Research Computing) provides computing resources to researchers at
 ## Account 
 
 You can request an account by filling in the HPC application form: <https://arc.leeds.ac.uk/apply/getting-an-account/>. You need your university username and password to apply. 
+
+## Using the aspect container on ARC4 
+
+This option is ideal if you do not want to install aspect from scratch, but instead want to quickly use it. It is less flexible if you want to make changes to the code. In the aspect manual, this option is referred to as 'docker', but ARC4 does not have docker, so instead 'singularity' is used. These instructions and the singularity option have been provided by Ollie Clark from the ARC IT. 
+
+To use the aspect container, type
+
+```
+singularity pull docker://geodynamics/aspect
+singularity shell -B /nobackup:/nobackup aspect.simg 
+```
+
+You will then be inside the ASPECT Docker container with `/nobackup` on ARC bound to `/nobackup` in the container and ASPECT itself available in `/home/dealii/aspect`. You can then submit a job running on a Singularity container to the ARC queues using a job script similar to:
+
+```
+#$ p -pcsmp 24
+#$ -l h_vmem=2G
+module load singularity
+singularity exec -B /nobackup:/nobackup aspect.simg /home/dealii/aspect/aspect [options] [aspect file]
+```
 
 ## Installing libraries and aspect from scratch 
 
