@@ -8,7 +8,7 @@ For details see the
 Some notes:
 - to connect: ``ssh your-tacc-user-id@frontera.tacc.utexas.edu``
 - Do not work/compile on the login node, but submit an interactive job: ``idev -m 120``
-- currently only $SCRATCH works, not $WORK.
+- currently only $SCRATCH works, not $WORK (edit: this has now been resolved)
 - running binaries with MPI does not work (hang) unless you use ``ibrun``, for example``ibrun -n X ./aspect``
 - intel 19.0.5 compilers have difficulties with CXX17, https://github.com/dealii/dealii/issues/8755 so we work around it.
 
