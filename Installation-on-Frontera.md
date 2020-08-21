@@ -1,4 +1,4 @@
-Note: this page is under construction...
+Author: timo.heister@gmail.com
 
 Frontera is the new machine at TACC. Installation is very similar to Stampede2.
 
