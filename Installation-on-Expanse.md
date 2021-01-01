@@ -25,10 +25,9 @@ Filesystems:
 Installation steps:
 -------------------
 
-1. Pick installation and temp directory:
+1. Pick installation directory:
 ```
-export SCRATCH=/scratch/<userid>/job_<jobid>/
-export DEST=/expanse/lustre/projects/<projectnumber>/<userid>/libs-v2
+export DEST=/expanse/lustre/projects/<projectnumber>/<userid>/libs-v3
 ```
 
 2. Create and use enable.sh script
@@ -46,10 +45,19 @@ EOM
 
 3. Install deal.II
 ```
-git clone https://github.com/tjhei/candi/
+git clone https://github.com/dealii/candi/
 cd candi
-git checkout setup-expanse
-./candi.sh -j 64 -p $DEST --platform=deal.II-toolchain/platforms/supported/centos7.platform
+
+cat >> candi.cfg <<- EOM
+NATIVE_OPTIMIZATIONS=true
+DEAL_CONFOPTS=" -D DEAL_II_COMPONENT_EXAMPLES=OFF "
+TRILINOS_CONFOPTS=" -D TPL_BLAS_LIBRARIES=$OPENBLASHOME/lib/libopenblas.so -D TPL_LAPACK_LIBRARIES=$OPENBLASHOME/lib/libopenblas.so "
+EOM
+
+export PACKAGES="once:hdf5 once:p4est once:trilinos dealii"
+
+./candi.sh -j 64 -p $DEST --platform=deal.II-toolchain/platforms/supported/centos7.platform --packages=$PACKAGES
+
 echo ". $DEST/configuration/enable.sh" >> $DEST/enable.sh
 ```
 
