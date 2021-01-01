@@ -67,8 +67,7 @@ make release
 make -j 50
 ```
 
-5. Running:
---------
+5. Running
 
 ```
 mpirun -n 32 ./aspect bla.prm
