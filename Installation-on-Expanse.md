@@ -8,7 +8,7 @@ For details see the
 Some notes:
 - to connect: ``ssh your-tacc-user-id@login.xsede.org`` followed by ``gsissh expanse.sdsc.xsede.org``
 - Do not work/compile on the login node, but submit an interactive job:
-    ``
+    ```
     srun --partition=compute  --pty --account=ucd150 --nodes=1 --ntasks-per-node=1 --cpus-per-task=128 \
     --mem=248G -t 02:00:00 --wait=0 --export=ALL /bin/bash
     ```
