@@ -35,7 +35,7 @@ export DEST=/expanse/lustre/projects/<projectnumber>/<userid>/libs-v2
 ```
 cat > $DEST/enable.sh <<- EOM
   module reset
-  module load cpu gcc openmpi openblas cmake
+  module load slurm/expanse cpu gcc openmpi openblas cmake
   export CC=mpicc
   export CXX=mpicxx
   export FC=mpif77
