@@ -54,9 +54,7 @@ DEAL_CONFOPTS=" -D DEAL_II_COMPONENT_EXAMPLES=OFF "
 TRILINOS_CONFOPTS=" -D TPL_BLAS_LIBRARIES=$OPENBLASHOME/lib/libopenblas.so -D TPL_LAPACK_LIBRARIES=$OPENBLASHOME/lib/libopenblas.so "
 EOM
 
-export PACKAGES="once:hdf5 once:p4est once:trilinos dealii"
-
-./candi.sh -j 64 -p $DEST --platform=deal.II-toolchain/platforms/supported/centos7.platform --packages=$PACKAGES
+./candi.sh -j 64 -p $DEST --platform=deal.II-toolchain/platforms/supported/centos7.platform --packages="once:hdf5 once:p4est once:trilinos dealii"
 
 echo ". $DEST/configuration/enable.sh" >> $DEST/enable.sh
 ```
