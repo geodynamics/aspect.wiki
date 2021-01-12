@@ -39,38 +39,40 @@ Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes f
 3. Load the required modules and set environment variables.
 
 ```
-module unload python intel
-module load cmake/3.7.1 gcc/7.1.0 impi/17.0.3 mkl/17.0.4 python/2.7.13
+module load gcc/7.1.0 
 export FC="${TACC_IMPI_BIN}"/mpif90
 export CC="${TACC_IMPI_BIN}"/mpicc 
 export CXX="${TACC_IMPI_BIN}"/mpicxx
 ```
 If you plan on continuously using ASPECT on Stampede2, consider adding the commands above to the `.bashrc` file in your home folder $HOME.
 
-4. Download and configure candi for deal.II version 9.0.0
+4. Download and configure candi for deal.II version 9.2.0
 
 ```
 git clone https://github.com/dealii/candi.git
 cd candi
 ```
-Next, search for and edit (or add) the specific lines in `candi.cfg` as follows:
+Next, search for and edit (or add) the specific line in `candi.cfg` as follows:
 ```
-DEAL_CONFOPTS="-D DEAL_II_FORCE_BUNDLED_THREADS=ON"
-
-PACKAGES="${PACKAGES} once:zlib"
-
-#PACKAGES="${PACKAGES} once:opencascade"
-#PACKAGES="${PACKAGES} once:parmetis"
-
-#PACKAGES="${PACKAGES} once:petsc"
-#PACKAGES="${PACKAGES} once:slepc"
-
-DEAL_II_VERSION=v9.0.0
-
-MKL=ON
-MKL_DIR=$MKLROOT/lib/intel64
+DEAL_CONFOPTS="-DDEAL_II_FORCE_BUNDLED_THREADS=ON -DDEAL_II_COMPONENT_EXAMPLES:BOOL=OFF"
 ```
-5. Install deal.II 9.0.0 (~ 30 minutes)
+
+Make sure the deal.II version is set to 9.2.0:
+```
+DEAL_II_VERSION=v9.2.0
+```
+
+There are multiple packages that can be installed with candi, and packages without a 
+`#` in front of `PACKAGES=` are installed. In `candi.cfg`, only the following packages
+below should be installed. Place a `#` in front of all of the other packages.
+```
+PACKAGES="${PACKAGES} once:openblas"
+PACKAGES="${PACKAGES} once:hdf5"
+PACKAGES="${PACKAGES} once:p4est"
+PACKAGES="${PACKAGES} once:trilinos"
+PACKAGES="${PACKAGES} dealii"
+```
+5. Install deal.II 9.2.0 (~ 30-60 minutes)
 
 ```
 ./candi.sh -j 48 --prefix="$WORK"/software/candi/install/
@@ -84,14 +86,14 @@ source $WORK/software/candi-install/configuration/enable.sh
 
 Log out and log back in to let the settings take effect (or execute the command in your current shell).
 
-6. Download, configure and install ASPECT version 2.0
+6. Download, configure and install ASPECT version 2.2
 
 Download:
 ```
 cd $WORK/software 
 git clone https://github.com/geodynamics/aspect.git
 cd aspect
-git checkout -b aspect-2.0 origin/aspect-2.0
+git checkout -b aspect-2.2 origin/aspect-2.2
 ```
 Configure and install:
 ```
