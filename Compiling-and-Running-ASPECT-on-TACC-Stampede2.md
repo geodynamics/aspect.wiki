@@ -81,7 +81,7 @@ PACKAGES="${PACKAGES} dealii"
 After the installation has finished, put the following line into your `$HOME/.bashrc` file to let ASPECT know where to find the deal.II installation:
 
 ```
-source $WORK/software/candi-install/configuration/enable.sh
+source $WORK/software/candi/install/configuration/enable.sh
 ```
 
 Log out and log back in to let the settings take effect (or execute the command in your current shell).
