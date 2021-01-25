@@ -56,6 +56,10 @@ Next, search for and edit (or add) the specific line in `candi.cfg` as follows:
 ```
 DEAL_CONFOPTS="-DDEAL_II_FORCE_BUNDLED_THREADS=ON -DDEAL_II_COMPONENT_EXAMPLES:BOOL=OFF"
 ```
+Also add the following line to  `candi.cfg` above the previous line:
+```
+NATIVE_OPTIMIZATIONS=true"
+```
 
 Make sure the deal.II version is set to 9.2.0:
 ```
