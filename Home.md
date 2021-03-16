@@ -15,3 +15,6 @@ Below are detailed installation instructions for specific platforms or clusters:
 - [Installation on ARCHER (UK)](Installation-on-ARCHER)
 - [Installation on Abel (Oslo)](Installation-on-Abel)
 - [Installation on ARC (Leeds, UK)](Installation-on-ARC---Leeds,-UK)
+
+## Tips and tricks
+- [Applying changed Jenskins tester results to your pull request](Applying-changed-Jenskins-tester-results-to-your-pull-request)
