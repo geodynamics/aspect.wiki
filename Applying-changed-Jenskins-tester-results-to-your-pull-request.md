@@ -1,0 +1,3 @@
+When you are making changes which change the tester results, you will sometimes need to apply the exact tester results to your repository before a pull request can be merged. 
+
+This can be achieved by first downloading the `changes-test-results.diff` which can be found in the `Artifacts` tab of the particular Jenskins test. When using linux, you can apply these changes by using `patch -p1 < changes-test-results.diff` in your source directory. 
