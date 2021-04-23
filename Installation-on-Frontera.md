@@ -1,4 +1,4 @@
-Author: timo.heister@gmail.com
+Author: timo.heister@gmail.com, rene.gassmoeller@mailbox.org
 
 Frontera is the new machine at TACC. Installation is very similar to Stampede2.
 
@@ -8,61 +8,56 @@ For details see the
 Some notes:
 - to connect: ``ssh your-tacc-user-id@frontera.tacc.utexas.edu``
 - Do not work/compile on the login node, but submit an interactive job: ``idev -m 120``
-- currently only $SCRATCH works, not $WORK (edit: this has now been resolved)
-- running binaries with MPI does not work (hang) unless you use ``ibrun``, for example``ibrun -n X ./aspect``
-- intel 19.0.5 compilers have difficulties with CXX17, https://github.com/dealii/dealii/issues/8755 so we work around it.
+- use $SCRATCH or $WORK to compile and install, not $HOME (edit: earlier only $SCRATCH worked)
+- running binaries with MPI does not work (hang) unless you use ``ibrun``, for example``ibrun -n X ./aspect``, leaving out the ``-n X`` will use however many cores are available within this job
+- intel 19.0.5 compilers have difficulties with CXX17, https://github.com/dealii/dealii/issues/8755 so we work around it by setting `-D DEAL_II_WITH_CXX17=OFF`
+- `ld.gold` seems to have issues linking deal.II, we use ld.bfd instead, by setting `-D DEAL_II_LINKER_FLAGS='-fuse-ld=bfd'`
+- Intel MKL lapack is not automatically recognized by deal.II, so we set `-DDEAL_II_WITH_LAPACK=ON -D LAPACK_LIBRARIES='...'`
 
 Installation steps:
 -------------------
 
-modules:
+**0. modules**
+
 ```
 module reset
-module load cmake intel/19.0.5 impi/19.0.5
+module load cmake intel/19.1.1 impi/19.0.9
 
-echo "module reset;module load cmake intel/19.0.5 impi/19.0.5" >$SCRATCH/enable.sh
+echo "module reset;module load cmake intel/19.1.1 impi/19.0.9" >> $HOME/.bashrc
 ```
 
 **1. candi**
 
+Make sure to use a candi version that includes the fix for Intel MKL described here: https://github.com/dealii/candi/pull/150. E.g. take this version: https://github.com/tjhei/candi-old/tree/trilinos_mkl.
+
+Below we install a development version of deal.II. If you prefer a stable release (e.g. 9.2.0) set `STABLE_BUILD=true` and `DEAL_II_VERSION=v9.2.0`.
+
 ```
-cd $SCRATCH
+cd $WORK2
 git clone https://github.com/dealii/candi.git
 cd candi
-echo "MKL=ON" >>candi.cfg
-echo "MKL_DIR=$MKLROOT/lib/intel64" >>candi.cfg
-./candi.sh -j 50 --packages="once:p4est once:trilinos" -p $SCRATCH/libs
-echo ". $SCRATCH/libs/configuration/enable.sh" >>$SCRATCH/enable.sh
+echo "MKL=ON" > local.cfg
+echo "MKL_DIR=$MKLROOT/lib/intel64" >> local.cfg
+echo "NATIVE_OPTIMIZATIONS=true" >> local.cfg
+echo "STABLE_BUILD=false" >> local.cfg
+echo "DEAL_II_VERSION=master" >> local.cfg
+echo "DEAL_CONFOPTS="-D DEAL_II_WITH_CXX17=OFF -D DEAL_II_WITH_64BIT_INDICES=ON -D DEAL_II_COMPONENT_EXAMPLES=OFF -DDEAL_II_WITH_COMPLEX_VALUES=OFF -DDEAL_II_WITH_LAPACK=ON -D LAPACK_LIBRARIES='/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_intel_thread.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_core.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/compiler/lib/intel64_lin/libiomp5.so;-lm;-ldl' -D DEAL_II_LINKER_FLAGS='-fuse-ld=bfd'" >> local.cfg
+
+./candi.sh -j 50 --packages="once:p4est once:trilinos dealii" -p $WORK2/libs
+echo ". $WORK2/libs/configuration/enable.sh" >> $HOME/.bashrc
 ```
 
-**2. deal.II**
+**2. ASPECT**
+
+Frontera's Intel Compiler does not seem to like precompiling the bundled boost library inside deal.II. Therefore, disable precompiling headers.
 
 ```
-. $SCRATCH/libs/configuration/enable.sh
-cd $SCRATCH
-git clone https://github.com/dealii/dealii.git
-mkdir deal-build
-cd deal-build
-CC=mpicc CXX=mpicxx cmake \
-      -D DEAL_II_WITH_MPI=ON \
-      -D DEAL_II_CXX_FLAGS="-march=native" \
-      -D DEAL_II_WITH_CXX17=OFF \
-      -D DEAL_II_WITH_64BIT_INDICES=ON \
-      -D DEAL_II_COMPONENT_EXAMPLES=OFF \
-      -D CMAKE_INSTALL_PREFIX=`pwd`/install  \
-      ../dealii
-make -j 50 install
-echo "export DEAL_II_DIR=`pwd`/install" >>$SCRATCH/enable.sh
-```
-
-**3. ASPECT**
-
-```
-. $SCRATCH/enable.sh
+cd $WORK2
+. $HOME/.bashrc
 git clone https://github.com/geodynamics/aspect.git
 mkdir aspect-build
 cd aspect-build
-cmake ../aspect
+cmake -DASPECT_PRECOMPILE_HEADERS=OFF ../aspect
 make release
 make -j 50
 ```
@@ -71,7 +66,7 @@ Running:
 --------
 
 ```
-ibrun -n 32 ./aspect bla.prm
+ibrun $WORK2/aspect-build/aspect bla.prm
 ```
 
 Jobs
