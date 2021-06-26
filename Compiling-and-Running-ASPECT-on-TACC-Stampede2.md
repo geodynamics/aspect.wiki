@@ -48,7 +48,6 @@ export FC="${TACC_IMPI_BIN}"/mpif90
 export CC="${TACC_IMPI_BIN}"/mpicc 
 export CXX="${TACC_IMPI_BIN}"/mpicxx
 ```
-If you plan on continuously using ASPECT on Stampede2, consider adding the commands above to the `.bashrc` file in your home folder $HOME.
 
 4. Download and configure candi for deal.II version 9.2.0
 
