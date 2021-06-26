@@ -16,7 +16,9 @@ Graphical results of these scaling tests are available through CIG (https://geod
 
 ## Account 
 
-You first need to obtain an XSEDE account at http://portal.xsede.org/. If you need one send an email to: cig-help@geodynamics.org.
+You first need to obtain an XSEDE account at http://portal.xsede.org/. If you need one send an email to: cig-help@geodynamics.org. 
+
+When you have an account created on XSEDE and are assigned resources on Stampede2, a TACC (Texas Advanced Computing Center) account will automatically be created with information sent to the email address associated with your XSEDE account. If you already have a TACC account, additional steps may be needed to link your XSEDE and TACC accounts. Notably, you will also need to setup the TACC two-factor authentication app (TACC Token) on a mobile device if you wish to login into to login into Stampede2 directly via ssh: _ssh tacc_usernam@stampede.tacc.utexas.edu_.
 
 ## Installation with deal.II candi
 
