@@ -18,25 +18,27 @@ Graphical results of these scaling tests are available through CIG (https://geod
 
 You first need to obtain an XSEDE account at http://portal.xsede.org/. If you need one send an email to: cig-help@geodynamics.org. 
 
-When you have an account created on XSEDE and are assigned resources on Stampede2, a TACC (Texas Advanced Computing Center) account will automatically be created with information sent to the email address associated with your XSEDE account. If you already have a TACC account, additional steps may be needed to link your XSEDE and TACC accounts. Notably, you will also need to setup the TACC two-factor authentication app (TACC Token) on a mobile device if you wish to login into to login into Stampede2 directly via ssh: _ssh tacc_usernam@stampede.tacc.utexas.edu_.
+When you have an account created on XSEDE and are assigned resources on Stampede2, a TACC (Texas Advanced Computing Center) account will automatically be created with information sent to the email address associated with your XSEDE account. If you already have a TACC account, additional steps may be needed to link your XSEDE and TACC accounts. Notably, you will also need to setup the TACC two-factor authentication app (TACC Token) on a mobile device if you wish to login into to login into Stampede2 directly via ssh: _ssh tacc_username@stampede.tacc.utexas.edu_.
+
+Alternatively, one may log in to Stampede2 via the [XSEDE Single Sign-On Hub](https://portal.xsede.org/single-sign-on-hub) .
 
 ## Installation with deal.II candi
 
 The most straightforward method to build ASPECT's key dependencies (deal.II, Trilinos, p4est) is via the candi package, which builds and installs these packages on most Linux-based systems.To speed up the installation significantly we will also use a Skylake development node, which provides access to 48 cores.
 
-1. After logging into Stampede2, start by going to the "Work" directory and making a series of folders.
+1. After logging into Stampede2, start by going to the "Work2" directory ("Work" is deprecated and now read-only) and making a series of folders:
 
 ```
-cd $WORK 
+cd $WORK2 
 mkdir software 
 cd software 
 ```
-2. Start a session on an interactive Skylake development node
+While the directory structure and folder names above can be modified to include less or more detail, this will require changing the specified PATHS in a number of steps below.
 
 ```
 idev -p skx-dev -N 1 -n 48 -m 120
 ```
-Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes for the interactive session. Note that your account will be charged based on the length of the session, rather than the requested total number of minutes.
+Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes for the interactive session. Note that your account will be charged based on the length of the session, rather than the requested total number of minutes. If you have access to more than one XSEDE allocation with time on Stampede2, you will need to specify the account number by adding _-A account_number_ to the idev command.
 
 3. Load the required modules and set environment variables.
 
@@ -60,7 +62,7 @@ DEAL_CONFOPTS="-DDEAL_II_FORCE_BUNDLED_THREADS=ON -DDEAL_II_COMPONENT_EXAMPLES:B
 ```
 Also add the following line to  `candi.cfg` above the previous line:
 ```
-NATIVE_OPTIMIZATIONS=true"
+NATIVE_OPTIMIZATIONS=true
 ```
 
 Make sure the deal.II version is set to 9.2.0:
@@ -81,13 +83,7 @@ PACKAGES="${PACKAGES} dealii"
 5. Install deal.II 9.2.0 (~ 30-60 minutes)
 
 ```
-./candi.sh -j 48 --prefix="$WORK"/software/candi/install/
-```
-
-After the installation has finished, put the following line into your `$HOME/.bashrc` file to let ASPECT know where to find the deal.II installation:
-
-```
-source $WORK/software/candi/install/configuration/enable.sh
+./candi.sh -j 48 --prefix="$WORK2"/software/candi/install/
 ```
 
 Log out and log back in to let the settings take effect (or execute the command in your current shell).
@@ -96,7 +92,7 @@ Log out and log back in to let the settings take effect (or execute the command 
 
 Download:
 ```
-cd $WORK/software 
+cd $WORK2/software 
 git clone https://github.com/geodynamics/aspect.git
 cd aspect
 git checkout -b aspect-2.2 origin/aspect-2.2
@@ -105,7 +101,7 @@ Configure and install:
 ```
 mkdir build
 cd build
-cmake -DCMAKE_BUILD_TYPE=Release ../
+cmake -DCMAKE_BUILD_TYPE=Release -DDEAL_II_DIR=$WORK2/software/candi/install/ ../
 make -j48
 ```
 
