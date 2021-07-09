@@ -20,7 +20,7 @@ in step 2 of the recommended install section in the manual.
 
 ### Installation without git:
 
-In case git is not available on your system you can replace the
+In case git is not available on your system, you can replace the
 instructions to obtain candi in step 1 of the recommended 
 install section in the manual by the following:
 
@@ -30,7 +30,7 @@ install section in the manual by the following:
  cd candi-master
 ```
 
-Since git is required for the installation of deal.II and ASPECT
+Since git is required for the installation of deal.II and ASPECT,
 you can then utilize candi to install it. In order to do this,
 uncomment the following line in the ``candi.cfg`` file in the
 candi directory:
@@ -41,11 +41,11 @@ candi directory:
 
 ### Installing missing prerequisites:
 
-As described in the last paragraph candi is able to install some of
+As described in the last paragraph candi, is able to install some of
 the prerequisites mentioned in the recommended 
-install section in the manual,
+install section in the manual
 if they are not available or packaged for your system. This can be especially
-useful on cluster systems. For a list of available packages see the
+useful on cluster systems. For a list of available packages, see the
 ``candi.cfg`` file in the candi directory and uncomment the
 missing packages.
 
@@ -62,7 +62,7 @@ directory to make sure they are set whenever candi is run.
 A common obstacle during installation is that many cluster systems utilize
 Intel's MKL library as an implementation of the BLAS/LAPACK routines.
 candi can automatically configure the packages that depend on this
-implementation, if it is told to do so. To this end modify the
+implementation if it is told to do so. To this end, modify the
 corresponding section of the ``candi.cfg`` file in the candi
 directory. It should contain the following lines:
 
@@ -87,7 +87,7 @@ released in 2013, other compatible compilers are Clang 3.3, and Intel 15 or
 newer).
 
 We are aware that some clusters without regular support might not provide C++11
-support and have therefore kept ASPECT compatible to older compilers in line
+support and have therefore kept ASPECT compatible with older compilers in line
 with the implementations of deal.II (see also
 https://github.com/dealii/dealii/wiki/Frequently-Asked-Questions#does-dealii-require-c11-support).
 Note however, that Trilinos and deal.II already dropped support for
@@ -125,4 +125,4 @@ see the following cmake output from ASPECT:
 -- Disabling dynamic loading of plugins from the input file
 ```
 
-The here mentioned build was tested on a Cray XC30 cluster, which was set up for default static compiling and linking. On machines that default to dynamic linking additional compiler and/or linker flags may be required (e.g. ``-fPIC`` / ``--static``). In case of questions send an email to the mailing list.
+The build mentioned here was tested on a Cray XC30 cluster, which was set up for default static compiling and linking. On machines that default to dynamic linking, additional compiler and/or linker flags may be required (e.g. ``-fPIC`` / ``--static``). In case of questions, send an email to the mailing list.
