@@ -1,5 +1,5 @@
-Welcome to the aspect wiki! 
-This is a place to collect commonly useful information about the ASPECT geodynamic modelling software.
+Welcome to the ASPECT wiki! 
+This is a place to collect commonly useful information about the ASPECT geodynamic modeling software.
 
 ## Special Installation instructions
 
