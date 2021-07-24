@@ -1,16 +1,19 @@
 This guide gives detailed instructions on how to install ASPECT and dependencies on the new ARM M1 Mac devices from Apple.
 
 1. Set up system
+================
 
 Open a native terminal and type ``clang`` to trigger the installation of the command line tools.
 
 Then install homebrew as detailed on https://brew.sh/
 
 2. Install compiler and MPI
+================
 
 ``brew install cmake open-mpi gcc``
 
 3. Install deal.II
+================
 
 We currently recommend using gcc instead of clang.
 ```
@@ -21,7 +24,9 @@ cd candi
 ```
 
 4. Install ASPECT
+================
 
+First load deal.II into the environment 
 ```
 . ~/dealii-candi/configuration/enable.sh
 ```
