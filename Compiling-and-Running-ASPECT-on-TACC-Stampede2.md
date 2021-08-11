@@ -49,7 +49,7 @@ export CC="${TACC_IMPI_BIN}"/mpicc
 export CXX="${TACC_IMPI_BIN}"/mpicxx
 ```
 
-4. Download and configure candi for deal.II version 9.2.0
+4. Download and configure candi for deal.II version 9.3.0
 
 ```
 git clone https://github.com/dealii/candi.git
@@ -64,9 +64,9 @@ Also add the following line to  `candi.cfg` above the previous line:
 NATIVE_OPTIMIZATIONS=true
 ```
 
-Make sure the deal.II version is set to 9.2.0:
+Make sure the deal.II version is set to 9.3.0:
 ```
-DEAL_II_VERSION=v9.2.0
+DEAL_II_VERSION=v9.3.0
 ```
 
 There are multiple packages that can be installed with candi, and packages without a 
@@ -79,7 +79,7 @@ PACKAGES="${PACKAGES} once:p4est"
 PACKAGES="${PACKAGES} once:trilinos"
 PACKAGES="${PACKAGES} dealii"
 ```
-5. Install deal.II 9.2.0 (~ 30-60 minutes)
+5. Install deal.II 9.3.0 (~ 30-60 minutes)
 
 ```
 ./candi.sh -j 48 --prefix="$WORK2"/software/candi/install/
@@ -87,14 +87,14 @@ PACKAGES="${PACKAGES} dealii"
 
 Log out and log back in to let the settings take effect (or execute the command in your current shell).
 
-6. Download, configure and install ASPECT version 2.2
+6. Download, configure and install ASPECT version 2.3
 
 Download:
 ```
 cd $WORK2/software 
 git clone https://github.com/geodynamics/aspect.git
 cd aspect
-git checkout -b aspect-2.2 origin/aspect-2.2
+git checkout -b aspect-2.3 origin/aspect-2.3
 ```
 Configure and install:
 ```
