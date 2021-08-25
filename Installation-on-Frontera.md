@@ -8,10 +8,12 @@ For details see the
 Some notes:
 - to connect: ``ssh your-tacc-user-id@frontera.tacc.utexas.edu``
 - Do not work/compile on the login node, but submit an interactive job: ``idev -m 120``
+- using all available cores will require more memory than is available on development nodes, so we only use 28 cores to compile
 - use $SCRATCH or $WORK to compile and install, not $HOME (edit: earlier only $SCRATCH worked)
 - running binaries with MPI does not work (hang) unless you use ``ibrun``, for example``ibrun -n X ./aspect``, leaving out the ``-n X`` will use however many cores are available within this job
 - `ld.gold` seems to have issues linking deal.II, we use ld.bfd instead, by setting `-D DEAL_II_LINKER_FLAGS='-fuse-ld=bfd'`
 - Intel MKL lapack is not automatically recognized by deal.II, so we set `-DDEAL_II_WITH_LAPACK=ON -D LAPACK_LIBRARIES='...'`
+
 
 Installation steps:
 -------------------
@@ -42,7 +44,7 @@ echo "DEAL_II_VERSION=master" >> local.cfg
 echo "BUILD_EXAMPLES=OFF" >> local.cfg
 echo DEAL_II_CONFOPTS="-D DEAL_II_WITH_64BIT_INDICES=ON -D DEAL_II_COMPONENT_EXAMPLES=OFF -DDEAL_II_WITH_COMPLEX_VALUES=OFF -DDEAL_II_WITH_LAPACK=ON -D LAPACK_LIBRARIES='/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_intel_thread.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_core.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/compiler/lib/intel64_lin/libiomp5.so;-lm;-ldl' -D DEAL_II_LINKER_FLAGS='-fuse-ld=bfd'" >> local.cfg
 
-./candi.sh -j 50 --packages="once:p4est once:trilinos dealii" -p $WORK2/libs
+./candi.sh -j 28 --packages="once:p4est once:trilinos dealii" -p $WORK2/libs
 echo ". $WORK2/libs/configuration/enable.sh" >> $HOME/.bashrc
 ```
 
