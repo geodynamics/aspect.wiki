@@ -10,7 +10,6 @@ Some notes:
 - Do not work/compile on the login node, but submit an interactive job: ``idev -m 120``
 - use $SCRATCH or $WORK to compile and install, not $HOME (edit: earlier only $SCRATCH worked)
 - running binaries with MPI does not work (hang) unless you use ``ibrun``, for example``ibrun -n X ./aspect``, leaving out the ``-n X`` will use however many cores are available within this job
-- intel 19.0.5 compilers have difficulties with CXX17, https://github.com/dealii/dealii/issues/8755 so we work around it by setting `-D DEAL_II_WITH_CXX17=OFF`
 - `ld.gold` seems to have issues linking deal.II, we use ld.bfd instead, by setting `-D DEAL_II_LINKER_FLAGS='-fuse-ld=bfd'`
 - Intel MKL lapack is not automatically recognized by deal.II, so we set `-DDEAL_II_WITH_LAPACK=ON -D LAPACK_LIBRARIES='...'`
 
@@ -41,7 +40,7 @@ echo "MKL_DIR=$MKLROOT/lib/intel64" >> local.cfg
 echo "NATIVE_OPTIMIZATIONS=ON" >> local.cfg
 echo "DEAL_II_VERSION=master" >> local.cfg
 echo "BUILD_EXAMPLES=OFF" >> local.cfg
-echo DEAL_II_CONFOPTS="-D DEAL_II_WITH_CXX17=OFF -D DEAL_II_WITH_64BIT_INDICES=ON -D DEAL_II_COMPONENT_EXAMPLES=OFF -DDEAL_II_WITH_COMPLEX_VALUES=OFF -DDEAL_II_WITH_LAPACK=ON -D LAPACK_LIBRARIES='/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_intel_thread.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_core.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/compiler/lib/intel64_lin/libiomp5.so;-lm;-ldl' -D DEAL_II_LINKER_FLAGS='-fuse-ld=bfd'" >> local.cfg
+echo DEAL_II_CONFOPTS="-D DEAL_II_WITH_64BIT_INDICES=ON -D DEAL_II_COMPONENT_EXAMPLES=OFF -DDEAL_II_WITH_COMPLEX_VALUES=OFF -DDEAL_II_WITH_LAPACK=ON -D LAPACK_LIBRARIES='/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_intel_thread.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin/libmkl_core.so;/opt/intel/compilers_and_libraries_2020.1.217/linux/compiler/lib/intel64_lin/libiomp5.so;-lm;-ldl' -D DEAL_II_LINKER_FLAGS='-fuse-ld=bfd'" >> local.cfg
 
 ./candi.sh -j 50 --packages="once:p4est once:trilinos dealii" -p $WORK2/libs
 echo ". $WORK2/libs/configuration/enable.sh" >> $HOME/.bashrc
@@ -78,3 +77,9 @@ squeue -u <username>
 sbatch <script>
 scancel <id>
 ```
+
+
+no longer relevant
+------------------
+
+- intel 19.0.5 compilers have difficulties with CXX17, https://github.com/dealii/dealii/issues/8755 so we work around it by setting `-D DEAL_II_WITH_CXX17=OFF`
