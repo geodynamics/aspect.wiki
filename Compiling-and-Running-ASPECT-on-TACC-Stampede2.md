@@ -4,7 +4,6 @@ John Naliboff <john.naliboff@nmt.edu>
 
 Portions of the text and formatting below were taken directly from the instructions for [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede) written by Sarah Stamps, Jonathan Perry-Houts and Eric Heien.
 
-
 ## Overview
 Setting up ASPECT on TACC Stampede2 is much easier than on previous systems since most of the necessary libraries are already correctly installed and configured. Following all the instructions in this document should allow you to start running ASPECT within 30-60 minutes. For further information on Stampede2 you can also refer to the user guide at https://portal.tacc.utexas.edu/user-guides/stampede2.
 
@@ -40,7 +39,7 @@ idev -p skx-dev -N 1 -n 48 -m 120
 ```
 Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes for the interactive session. Note that your account will be charged based on the length of the session, rather than the requested total number of minutes. If you have access to more than one XSEDE allocation with time on Stampede2, you will need to specify the account number by adding _-A account_number_ to the idev command.
 
-3. Load the required modules and set environment variables.
+2. Load the required modules and set environment variables.
 
 ```
 module load gcc/7.1.0 
@@ -49,7 +48,7 @@ export CC="${TACC_IMPI_BIN}"/mpicc
 export CXX="${TACC_IMPI_BIN}"/mpicxx
 ```
 
-4. Download and configure candi for deal.II version 9.3.0
+3. Download and configure candi for deal.II version 9.3.0
 
 ```
 git clone https://github.com/dealii/candi.git
@@ -79,6 +78,21 @@ PACKAGES="${PACKAGES} once:p4est"
 PACKAGES="${PACKAGES} once:trilinos"
 PACKAGES="${PACKAGES} dealii"
 ```
+
+4. Change the version of OpenBlas built by candi from 0.3.13 to 0.3.7
+
+From the main candi directory, cd into the folder `deal.II-toolchain/packages`.
+
+Within this folder, open the file `openblas.package`. Inside `openblas.package`,
+Add a `#` in front of the line `VERSION=0.3.13` and the one beneath it that begins
+with `CHECKSUM`. These are the first two lines in file. 
+
+Next, remove the `#` at the beginning of the line `#VERSION=0.3.7`. Also remove
+the `#` at the beginning of the next line (`#CHECKSUM=48637....`)
+
+This will change the version of OpenBlas built by candi from 0.3.13 to 0.3.7.
+
+
 5. Install deal.II 9.3.0 (~ 30-60 minutes)
 
 ```
