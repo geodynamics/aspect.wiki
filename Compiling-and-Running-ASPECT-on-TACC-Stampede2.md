@@ -48,7 +48,7 @@ export CC="${TACC_IMPI_BIN}"/mpicc
 export CXX="${TACC_IMPI_BIN}"/mpicxx
 ```
 
-3. Download and configure candi for deal.II version 9.3.0
+3. Download and configure candi for deal.II version 9.3.3
 
 ```
 git clone https://github.com/dealii/candi.git
@@ -93,7 +93,7 @@ the `#` at the beginning of the next line (`#CHECKSUM=48637....`)
 This will change the version of OpenBlas built by candi from 0.3.13 to 0.3.7.
 
 
-5. Install deal.II 9.3.0 (~ 30-60 minutes)
+5. Install deal.II 9.3.3 (~ 30-60 minutes)
 
 ```
 ./candi.sh -j 48 --prefix="$WORK2"/software/candi/install/
@@ -118,3 +118,30 @@ cmake -DCMAKE_BUILD_TYPE=Release -DDEAL_II_DIR=$WORK2/software/candi/install/ ..
 make -j48
 ```
 
+## Submitting jobs via sbatch
+
+Any runs that require more than one node or multi-hour run times will require submitting jobs to a "normal" compute node (i.e., not development) to the Stampede2 job scheduler system (SLURM). This is accomplished by submitting a job script via the `sbatch` command. 
+
+An example job script is posted below, which would be submitted with `sbatch file_name.sh` (e.g., if the file is named `run.sh` then the command is `sbatch run.sh`). Significantly, note the selected partition (i.e., node type) is skx-normal. Given that we compiled on an skx node above via the interactive idev session, ASPECT and all of the dependencies will only be able to run on the skx nodes (skx-normal or skx-dev)!
+
+Note: specifying the partition (node) to submit to as `normal` will submit to a knl compute node, rather than skx regular compute node. The correct partition to select is `skx-normal` (`#SBATCH -p skx-normal`).
+
+```
+#!/bin/bash
+#SBATCH -J aspmod1
+#SBATCH -o log_aspect_model_1
+#SBATCH -e %j
+#SBATCH -p skx-normal
+#SBATCH -t 48:00:00
+#SBATCH -N 4
+#SBATCH -n 192
+
+# load modules
+module load gcc/7.1.0
+
+# Aspect executable
+ASP="$WORK2/software/build/./aspect"
+
+# Run model.  Submit job with "sbatch run.sh"
+ibrun $ASP aspect_model_1.prm
+```
