@@ -63,9 +63,9 @@ Also modify the line below so that `NATIVE_OPTIMIZATIoNS` is set to `true`:
 NATIVE_OPTIMIZATIONS=true
 ```
 
-Make sure the deal.II version is set to 9.3.0:
+Make sure the deal.II version is set to 9.3.3:
 ```
-DEAL_II_VERSION=v9.3.0
+DEAL_II_VERSION=v9.3.3
 ```
 
 There are multiple packages that can be installed with candi, and packages without a 
