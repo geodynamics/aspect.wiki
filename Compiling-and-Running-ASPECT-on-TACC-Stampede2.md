@@ -56,7 +56,7 @@ cd candi
 ```
 Next, search for and edit (or add) the specific line in `candi.cfg` as follows:
 ```
-DEAL_CONFOPTS="-DDEAL_II_FORCE_BUNDLED_THREADS=ON -DDEAL_II_COMPONENT_EXAMPLES:BOOL=OFF"
+DEAL_II_CONFOPTS="-DDEAL_II_FORCE_BUNDLED_THREADS=ON -DDEAL_II_COMPONENT_EXAMPLES:BOOL=OFF"
 ```
 Also modify the line below so that `NATIVE_OPTIMIZATIoNS` is set to `ON`:
 ```
