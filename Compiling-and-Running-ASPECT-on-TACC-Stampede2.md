@@ -1,6 +1,7 @@
 ## Authors
 
 John Naliboff <john.naliboff@nmt.edu>
+Haoyuan Li <hylli@ucdavis.edu>
 
 Portions of the text and formatting below were taken directly from the instructions for [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede) written by Sarah Stamps, Jonathan Perry-Houts and Eric Heien.
 
@@ -39,6 +40,13 @@ idev -p skx-dev -N 1 -n 48 -m 120
 ```
 Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes for the interactive session. Note that your account will be charged based on the length of the session, rather than the requested total number of minutes. If you have access to more than one XSEDE allocation with time on Stampede2, you will need to specify the account number by adding _-A account_number_ to the idev command.
 
+In case the compilation is on the knl nodes, use:
+
+```
+idev -p normal -N 1 -n 24 -m 240
+```
+Here, we want to use "-n 24" for 24 cpus. The reason for not using all the 68 cpus on a node is the total ram on one knl node is limited to 96 GB. Using fewer cores would ensure each of them has enough ram to get through the compilation. Moreover, it will take longer to complete compared to a compilation on a skx node, thus a long time "-m 240" is assigned here.
+
 2. Load the required modules and set environment variables.
 
 ```
@@ -56,7 +64,7 @@ cd candi
 ```
 Next, search for and edit (or add) the specific line in `candi.cfg` as follows:
 ```
-DEAL_II_CONFOPTS="-DDEAL_II_FORCE_BUNDLED_THREADS=ON -DDEAL_II_COMPONENT_EXAMPLES:BOOL=OFF"
+DEAL_II_CONFOPTS="-DDEAL_II_FORCE_BUNDLED_THREADS=ON -DDEAL_II_COMPONENT_EXAMPLES:BOOL=OFF -DDEAL_II_LINKER_FLAGS='-fuse-ld=bfd'"
 ```
 Also modify the line below so that `NATIVE_OPTIMIZATIoNS` is set to `ON`:
 ```
