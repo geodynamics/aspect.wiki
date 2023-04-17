@@ -24,6 +24,94 @@ Alternatively, one may log in to Stampede2 via the [XSEDE Single Sign-On Hub](ht
 
 ## Installation with deal.II candi
 
+### For deal.II 9.4.2 (updated April 2023)
+
+The most straightforward method to build ASPECT's key dependencies (deal.II, Trilinos, p4est) is via the candi package, which builds and installs these packages on most Linux-based systems. To speed up the installation significantly we will also use a Skylake development node, which provides access to 48 cores.
+
+1. After logging into Stampede2, start by going to the "work2" directory and making a series of folders:
+
+```
+cd $WORK 
+mkdir software 
+cd software 
+```
+While the directory structure and folder names above can be modified to include less or more detail, this will require changing the specified PATHS in a number of steps below.
+
+```
+idev -p skx-dev -N 1 -n 48 -m 120
+```
+Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes for the interactive session. Note that your account will be charged based on the length of the session, rather than the requested total number of minutes. If you have access to more than one XSEDE allocation with time on Stampede2, you will need to specify the account number by adding _-A account_number_ to the idev command.
+
+In case the compilation is on the knl nodes, use:
+
+```
+idev -p normal -N 1 -n 24 -m 240
+```
+Here, we want to use "-n 24" for 24 cpus. The reason for not using all the 68 cpus on a node is the total ram on one knl node is limited to 96 GB. Using fewer cores would ensure each of them has enough ram to get through the compilation. Moreover, it will take longer to complete compared to a compilation on a skx node, thus a long time "-m 240" is assigned here.
+
+2. Load the required modules and set environment variables.
+
+Add the following lines to the file `.bashrc` in your home directory
+```
+module unload intel python
+module load cmake gcc/9.1.0 mkl/19.1.1
+```
+
+3. Download and configure candi for deal.II version 9.3.3
+
+```
+git clone https://github.com/dealii/candi.git
+cd candi
+```
+Replace the content of the file `local.cfg` by the following:
+```
+NATIVE_OPTIMIZATIONS=ON
+BUILD_EXAMPLES=OFF
+USE_DEAL_II_CMAKE_MPI_COMPILER=ON
+
+MKL=ON
+MKL_DIR=$MKLROOT/lib/intel64
+
+DEAL_II_CONFOPTS="-D DEAL_II_FORCE_BUNDLED_THREADS=ON -D DEAL_II_WITH_COMPLEX_VALUES=OFF -D DEAL_II_COMPONENT_EXAMPLES=OFF -D DEAL_II_WITH_64BIT_INDICES=ON -D DEAL_II_LINKER_FLAGS='-fuse-ld=bfd'"
+
+PACKAGES="load:dealii-prepare once:astyle once:hdf5 once:p4est once:trilinos dealii"
+
+DEAL_II_VERSION=v9.4.2
+```
+5. Install deal.II 9.4.2 (~ 30-60 minutes)
+
+```
+./candi.sh -p=INSTALL_PATH -j 48
+```
+where `INSTALL_PATH` is the path where you want to install deal.ii, for example `$WORK/software/dealii-v9.4.2`
+
+6. Download, configure and install ASPECT version (tested with the 2.4 release and developer version from April 2023)
+
+Download:
+```
+cd $WORK2/software 
+git clone https://github.com/geodynamics/aspect.git
+cd aspect
+```
+In case you want to use a specific release, switch to the corresponding branch:
+```
+git checkout -b aspect-2.3 origin/aspect-2.3
+```
+
+Configure and install ASPECT:
+```
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=Release -DDEAL_II_DIR=$WORK/software/dealii-v9.4.2/
+make -j48
+```
+
+
+
+
+### For deal.II 9.3.3 (original instructions)
+
+
 The most straightforward method to build ASPECT's key dependencies (deal.II, Trilinos, p4est) is via the candi package, which builds and installs these packages on most Linux-based systems.To speed up the installation significantly we will also use a Skylake development node, which provides access to 48 cores.
 
 1. After logging into Stampede2, start by going to the "Work2" directory ("Work" is deprecated and now read-only) and making a series of folders:
