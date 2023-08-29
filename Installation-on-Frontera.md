@@ -29,9 +29,7 @@ echo "module reset;module load cmake intel/19.1.1 impi/19.0.9" >> $HOME/.bashrc
 
 **1. candi**
 
-Make sure to use a candi version that includes the fix for Intel MKL described here: https://github.com/dealii/candi/pull/150. E.g. take this version: https://github.com/tjhei/candi-old/tree/trilinos_mkl.
-
-Below we install a development version of deal.II. If you prefer a stable release (e.g. 9.3.1) set `STABLE_BUILD=true` and `DEAL_II_VERSION=v9.3.1`.
+Below we install a development version of deal.II. If you prefer a stable release (e.g. 9.4.2) set `STABLE_BUILD=true` and `DEAL_II_VERSION=v9.4.2`.
 
 ```
 cd $WORK2
@@ -84,4 +82,5 @@ scancel <id>
 no longer relevant
 ------------------
 
+- Make sure to use a candi version that includes the fix for Intel MKL described here: https://github.com/dealii/candi/pull/150. E.g. take this version: https://github.com/tjhei/candi-old/tree/trilinos_mkl.
 - intel 19.0.5 compilers have difficulties with CXX17, https://github.com/dealii/dealii/issues/8755 so we work around it by setting `-D DEAL_II_WITH_CXX17=OFF`
