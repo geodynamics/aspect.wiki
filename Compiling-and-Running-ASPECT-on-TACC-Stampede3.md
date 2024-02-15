@@ -1,27 +1,27 @@
 
 ## Authors
-Ryan Stoner <rstoner@miami.edu>
+Ryan Stoner <rstoner@miami.edu>, Rene Gassmoeller, @gassmoeller
 
-Portions of the text and formatting below were taken directly from the instructions for [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede) written by Sarah Stamps, Jonathan Perry-Houts and Eric Heien and [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede) written by John Naliboff, Haoyuan Li, and Juliane Dannberg.
+Portions of the text and formatting below were taken directly from the instructions for [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede) written by Sarah Stamps, Jonathan Perry-Houts and Eric Heien and [Installation on TACC Stampede2](Compiling-and-Running-ASPECT-on-TACC-Stampede2) written by John Naliboff, Haoyuan Li, and Juliane Dannberg.
 
 ## Overview
 Please note that many parts of the documentation have changed from the instructions on the original Stampede and Stampede2. Even if you have set up ASPECT before, please follow all sections of this document to make sure your current setup is installed and configured correctly.
 
-Also note that the instructions below refer strictly to installation on the Stampede3 SKX nodes.
+Also note that the instructions below so far refer strictly to installation on the Stampede3 SKX nodes.
 
 ## Account 
 
-You first need to obtain an XSEDE account at http://portal.xsede.org/. If you need one send an email to: cig-help@geodynamics.org. 
+You first need to obtain an ACCESS account at https://allocations.access-ci.org/. If you need one send an email to: cig-help@geodynamics.org. 
 
-When you have an account created on XSEDE and are assigned resources on Stampede3, a TACC (Texas Advanced Computing Center) account will automatically be created with information sent to the email address associated with your XSEDE account. If you already have a TACC account, additional steps may be needed to link your XSEDE and TACC accounts. Notably, you will also need to setup the TACC two-factor authentication app (TACC Token) on a mobile device if you wish to login into to login into Stampede2 directly via ssh: _ssh tacc_username@stampede3.tacc.utexas.edu_.
+When you have an account created on ACCESS and are assigned resources on Stampede3, a TACC (Texas Advanced Computing Center) account will automatically be created with information sent to the email address associated with your ACCESS account. If you already have a TACC account, additional steps may be needed to link your ACCESS and TACC accounts. Notably, you will also need to setup the TACC two-factor authentication app (TACC Token) on a mobile device if you wish to login into to login into Stampede3 directly via ssh: _ssh tacc_username@stampede3.tacc.utexas.edu_.
 
 ## Installation with deal.II
 
 ### For deal.II 9.5.2
 
-Many of the packages required by ASPECT (Trilinos, p4est) can be downloaded as modules. However, deal.II is also required. To speed up the installation significantly we will also use a Skylake development node, which provides access to 48 cores.
+Many of the packages required by ASPECT (Trilinos, p4est, HDF5, NetCDF) can be activated as modules. However, deal.II is also required. To speed up the installation significantly we will also use a development node, which provides access to 48 cores.
 
-1. After logging into Stampede3, start by going to the "work2" directory and making a series of folders:
+1. After logging into Stampede3, start by going to the "$WORK" directory and making a series of folders:
 
 ```
 cd $WORK 
@@ -33,7 +33,7 @@ While the directory structure and folder names above can be modified to include 
 ```
 idev -p skx-dev -N 1 -n 48 -m 120
 ```
-Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes for the interactive session. Note that your account will be charged based on the length of the session, rather than the requested total number of minutes. If you have access to more than one XSEDE allocation with time on Stampede2, you will need to specify the account number by adding _-A account_number_ to the idev command.
+Respectively, ```N, n and m``` refer to the number of nodes, cores and minutes for the interactive session. Note that your account will be charged based on the length of the session, rather than the requested total number of minutes. If you have access to more than one ACCESS allocation with time on Stampede3, you will need to specify the account number by adding _-A account_number_ to the idev command.
 
 2. Load the required modules and set environment variables.
 
