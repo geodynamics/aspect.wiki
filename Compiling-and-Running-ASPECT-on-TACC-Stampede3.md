@@ -103,7 +103,7 @@ Configure and install ASPECT:
 ```
 mkdir build
 cd build
-cmake -DDEAL_II_DIR=$WORK/software/dealii-v9.5.2/
+cmake -DDEAL_II_DIR=$WORK/software/dealii-v9.5.2/ ..
 make -j48
 ```
 ## Submitting jobs via sbatch
