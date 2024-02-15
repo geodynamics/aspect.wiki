@@ -69,7 +69,7 @@ If deal.II is installed correctly the tests should pass.
 
 4. Fix include directory MPI version.
 
-The latest intel MPI information isn't correctly included in deal.II. We need to manually edit this information for ASPECT to compile.
+The latest intel MPI information isn't correctly included in deal.II. We need to manually edit this information in _config.h_ for ASPECT to compile.
 
 ```
 cd $WORK/software/dealii-v9.5.2/installation/include/deal.II/base
