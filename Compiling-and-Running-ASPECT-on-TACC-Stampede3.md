@@ -100,7 +100,7 @@ source $HOME/.bashrc
 ```
 
 
-4. Fix include directory MPI version (for ASPECT versions 2.5.0 and older only, ASPECT 2.6.0 does not need this step).
+4. Fix include directory MPI version (for ASPECT versions 2.5.0, ASPECT 2.6.0 does not need this step).
 
 The latest intel MPI information isn't correctly included in deal.II. We need to manually edit this information in _config.h_ for ASPECT to compile.
 
@@ -127,7 +127,7 @@ cd $WORK2/software
 git clone https://github.com/geodynamics/aspect.git
 cd aspect
 ```
-Switch to the 2.5 release branch:
+Switch to the 2.5 release branch (if using ASPECT 2.5):
 ```
 git checkout -b aspect-2.5 origin/aspect-2.5
 ```
@@ -152,7 +152,7 @@ An example job script is posted below, which would be submitted with `sbatch fil
 #SBATCH -o log_aspect_model_1
 #SBATCH -e %j
 #SBATCH -p skx
-#SBATCH -t 48:00:00
+#SBATCH -t 24:00:00
 #SBATCH -N 4
 #SBATCH -n 192
 
