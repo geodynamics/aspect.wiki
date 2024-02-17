@@ -94,11 +94,15 @@ DEAL_II_VERSION=v9.5.2
 Now we can execute candi to install astyle, sundials and deal.II, we need to specify the platform as centos7 since candi does not recognize the Stampede3 operating system. We also have to add the configuration to your environment `$HOME/.bashrc` so that ASPECT can find deal.II automatically:
 
 ```
-./candi.sh --platform=deal.II-toolchain/platforms/supported/centos7.platform -j48 -p /work2/03834/gassmoel/stampede3/software/deal.II-v9.5.2
-echo ". $WORK2/libs/configuration/enable.sh" >> $HOME/.bashrc
-source $HOME/.bashrc
+./candi.sh --platform=deal.II-toolchain/platforms/supported/centos7.platform -j48 -p $WORK/software/deal.II-v9.5.2
 ```
 
+After this step is completed candi will print a path that we can `source`. Add it to `.bashrc`:
+
+```
+echo ". $WORK/software/candi/deal.II-v9.5.2/configuration/enable.sh" >> $HOME/.bashrc
+source $HOME/.bashrc
+```
 
 4. Fix include directory MPI version (for ASPECT versions 2.5.0, ASPECT 2.6.0 does not need this step).
 
