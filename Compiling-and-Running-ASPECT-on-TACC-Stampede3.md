@@ -35,15 +35,15 @@ Many of the packages required by ASPECT (Trilinos, p4est, HDF5, NetCDF) can be a
 Add the following lines to the file `.bashrc` in your home directory:
 ```
 module purge
-module load intel/24.0 impi/21.11 autotools/1.3 cmake/3.28.1 xalt/3.0. TACC netcdf/4.9.2 p4est/2.8.5 trilinos/14.4.0 phdf5/1.14.3
+module load intel/24.0 impi/21.11 autotools/1.3 xalt/3.0. TACC netcdf/4.9.2 p4est/2.8.5 trilinos/14.4.0 phdf5/1.14.3
 ```
 
 Now log out and log in again to Stampede. If you run the command `module list` you should see the following output:
 
 ```
-Currently Loaded Modules:
+Currently Loaded Modules (order may vary):
   1) intel/24.0   3) autotools/1.3   5) xalt/3.0.1   7) netcdf/4.9.2   9) trilinos/14.4.0
-  2) impi/21.11   4) cmake/3.28.1    6) TACC         8) p4est/2.8.5   10) phdf5/1.14.3
+  2) impi/21.11   4) phdf5/1.14.3    6) TACC         8) p4est/2.8.5   
 
 ```
 
@@ -140,7 +140,7 @@ Configure and install ASPECT:
 ```
 mkdir build
 cd build
-cmake ..
+cmake -D ASPECT_ADDITIONAL_CXX_FLAGS="-fp-model=precise" ..
 make -j48
 ```
 ## Submitting jobs via sbatch
@@ -161,7 +161,7 @@ An example job script is posted below, which would be submitted with `sbatch fil
 #SBATCH -n 192
 
 # Aspect executable
-ASP="$WORK2/software/aspect/build"
+ASP="$WORK2/software/aspect/build/aspect-release"
 
 # Run model.  Submit job with "sbatch run.sh"
 ibrun $ASP aspect_model_1.prm
