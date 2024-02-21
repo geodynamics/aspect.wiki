@@ -109,7 +109,7 @@ source $HOME/.bashrc
 The latest intel MPI information isn't correctly included in deal.II. We need to manually edit this information in _config.h_ for ASPECT to compile.
 
 ```
-cd $WORK/software/deal.II-v9.5.2/deal.II-v9.5.2/installation/include/deal.II/base
+cd $WORK/software/deal.II-v9.5.2/deal.II-v9.5.2/include/deal.II/base
 ```
 Replace the lines (450-451)
  
