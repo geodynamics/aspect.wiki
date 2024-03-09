@@ -26,7 +26,7 @@ When you have an account created on ACCESS and are assigned resources on Stamped
 
 ## Installation
 
-### For deal.II 9.5.2
+### For deal.II 
 
 Many of the packages required by ASPECT (Trilinos, p4est, HDF5, NetCDF) can be activated as modules. However, deal.II is also required. To speed up the installation significantly we will also use a development node, which provides access to 48 cores.
 
