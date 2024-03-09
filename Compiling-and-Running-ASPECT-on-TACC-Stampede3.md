@@ -77,7 +77,7 @@ NATIVE_OPTIMIZATIONS=OFF
 BUILD_EXAMPLES=OFF
 USE_DEAL_II_CMAKE_MPI_COMPILER=OFF
 
-DEAL_II_CONFOPTS="-D DEAL_II_WITH_COMPLEX_VALUES=OFF -D DEAL_II_COMPONENT_EXAMPLES=OFF -D DEAL_II_WITH_64BIT_INDICES=ON -D DEAL_II_CXX_FLAGS='-Wno-tautological-constant-compare -Wno-deprecated-declarations -march=native'"
+DEAL_II_CONFOPTS="-D DEAL_II_COMPILER_HAS_RESTRICT_KEYWORD=no -D DEAL_II_WITH_COMPLEX_VALUES=OFF -D DEAL_II_COMPONENT_EXAMPLES=OFF -D DEAL_II_WITH_64BIT_INDICES=ON -D DEAL_II_CXX_FLAGS='-Wno-tautological-constant-compare -Wno-deprecated-declarations -march=native'"
 
 PACKAGES="load:dealii-prepare once:astyle once:sundials dealii"
 
@@ -88,19 +88,19 @@ TRILINOS_DIR=$TACC_TRILINOS_DIR
 HDF5_DIR=$TACC_PHDF5_DIR
 NETCDF_DIR=$TACC_NETCDF_DIR
 
-DEAL_II_VERSION=v9.5.2
+DEAL_II_VERSION=master
 ```
 
 Now we can execute candi to install astyle, sundials and deal.II, we need to specify the platform as centos7 since candi does not recognize the Stampede3 operating system. We also have to add the configuration to your environment `$HOME/.bashrc` so that ASPECT can find deal.II automatically:
 
 ```
-./candi.sh --platform=deal.II-toolchain/platforms/supported/centos7.platform -j48 -p $WORK/software/deal.II-v9.5.2
+./candi.sh --platform=deal.II-toolchain/platforms/supported/centos7.platform -j48 -p $WORK/software/deal.II-master
 ```
 
 After this step is completed candi will print a path that we can `source`. Add it to `.bashrc`:
 
 ```
-echo ". $WORK/software/deal.II-v9.5.2/configuration/enable.sh" >> $HOME/.bashrc
+echo ". $WORK/software/deal.II-master/configuration/enable.sh" >> $HOME/.bashrc
 source $HOME/.bashrc
 ```
 
@@ -109,7 +109,7 @@ source $HOME/.bashrc
 The latest intel MPI information isn't correctly included in deal.II. We need to manually edit this information in _config.h_ for ASPECT to compile.
 
 ```
-cd $WORK/software/deal.II-v9.5.2/deal.II-v9.5.2/include/deal.II/base
+cd $WORK/software/deal.II-master/deal.II-master/include/deal.II/base
 ```
 Replace the lines (450-451)
  
