@@ -35,14 +35,14 @@ Many of the packages required by ASPECT (Trilinos, p4est, HDF5, NetCDF) can be a
 Add the following lines to the file `.bashrc` in your home directory:
 ```
 module purge
-module load intel/24.0 impi/21.11 autotools/1.3 xalt/3.0. TACC netcdf/4.9.2 p4est/2.8.5 trilinos/14.4.0 phdf5/1.14.3
+module load intel/24.0 impi/21.11 autotools/1.3 xalt/3.0. TACC netcdf/4.9.2 p4est/2.8.5 trilinos/15.0.0 phdf5/1.14.3
 ```
 
 Now log out and log in again to Stampede. If you run the command `module list` you should see the following output:
 
 ```
 Currently Loaded Modules (order may vary):
-  1) intel/24.0   3) autotools/1.3   5) xalt/3.0.1   7) netcdf/4.9.2   9) trilinos/14.4.0
+  1) intel/24.0   3) autotools/1.3   5) xalt/3.0.1   7) netcdf/4.9.2   9) trilinos/15.0.0
   2) impi/21.11   4) phdf5/1.14.3    6) TACC         8) p4est/2.8.5   
 
 ```
@@ -85,7 +85,7 @@ MKL=ON
 MKL_DIR=$TACC_MKL_LIB
 P4EST_DIR=$TACC_P4EST_DIR
 TRILINOS_DIR=$TACC_TRILINOS_DIR
-HDF5_DIR=$TACC_PHDF5_DIR
+HDF5_DIR=$TACC_HDF5_DIR
 NETCDF_DIR=$TACC_NETCDF_DIR
 
 DEAL_II_VERSION=master
