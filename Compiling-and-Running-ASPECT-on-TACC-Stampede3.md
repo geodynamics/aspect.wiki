@@ -140,7 +140,7 @@ Configure and install ASPECT:
 ```
 mkdir build
 cd build
-cmake -D ASPECT_ADDITIONAL_CXX_FLAGS="-fno-finite-math-only" ..
+cmake -D ASPECT_ADDITIONAL_CXX_FLAGS="-fno-finite-math-only" -D CMAKE_CXX_COMPILER=icpx ..
 make -j48
 ```
 ## Submitting jobs via sbatch
