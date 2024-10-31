@@ -20,5 +20,5 @@ Below are detailed installation instructions for specific platforms or clusters:
 - [Installation on ARC (Leeds, UK)](Installation-on-ARC---Leeds,-UK)
 
 ## Tips and tricks
-- [Applying changed Jenskins tester results to your pull request](Applying-changed-Jenskins-tester-results-to-your-pull-request)
+- [Applying reference test results to your pull request](Applying-reference-test-results-to-your-pull-request)
 - [Indenting code and installing the correct version of astyle](Indenting-code-and-installing-the-correct-version-of-astyle)
