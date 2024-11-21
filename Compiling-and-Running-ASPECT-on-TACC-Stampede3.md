@@ -43,7 +43,7 @@ Now log out and log in again to Stampede. If you run the command `module list` y
 ```
 Currently Loaded Modules (order may vary):
   1) intel/24.0   3) autotools/1.3   5) xalt/3.0.1   7) netcdf/4.9.2   9) trilinos/15.0.0
-  2) impi/21.11   4) phdf5/1.14.3    6) TACC         8) p4est/2.8.5   
+  2) impi/21.11   4) phdf5/1.14.4    6) TACC         8) p4est/2.8.5   
 
 ```
 
