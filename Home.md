@@ -20,4 +20,3 @@ Below are detailed installation instructions for specific platforms or clusters:
 - [Installation on ARC (Leeds, UK)](Installation-on-ARC---Leeds,-UK)
 
 ## Tips and tricks
-- [Applying reference test results to your pull request](Applying-reference-test-results-to-your-pull-request)
