@@ -21,4 +21,3 @@ Below are detailed installation instructions for specific platforms or clusters:
 
 ## Tips and tricks
 - [Applying reference test results to your pull request](Applying-reference-test-results-to-your-pull-request)
-- [Indenting code and installing the correct version of astyle](Indenting-code-and-installing-the-correct-version-of-astyle)
