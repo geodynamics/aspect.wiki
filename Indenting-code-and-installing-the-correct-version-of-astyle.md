@@ -1,3 +1,0 @@
-To correctly indent the code in ASPECT you can use `make indent` or `ninja indent` depending on the build system you are using. The indenting script need version 2.04 of a program called `astyle`. If the indenting script complains that it could not find (the correct version of) astyle, you can find it [here](https://sourceforge.net/projects/astyle/files/astyle/astyle%202.04/). 
-
-An easy way to install it is through using the following command in Linux: `mkdir astyle && cd astyle && wget 'https://sourceforge.net/projects/astyle/files/astyle/astyle 2.04/astyle_2.04_linux.tar.gz' && tar -zxvf astyle_2.04_linux.tar.gz && cd astyle/build/gcc && make && sudo make install`. This will create a new directory called `astyle`, download, unpack, compile and install it.
