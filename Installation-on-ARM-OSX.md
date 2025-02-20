@@ -2,8 +2,7 @@ This guide gives detailed instructions on how to install ASPECT and dependencies
 
 ## 1. Set up system and install deal.II
 
-Follow the instructions at https://github.com/dealii/dealii/wiki/Apple-ARM-M1-OSX
-You only need the following dependencies from candi
+Follow the instructions at https://github.com/dealii/dealii/wiki/Apple-ARM-M1-OSX but you only need the following dependencies from candi
 ```
 ./candi.sh -j 8 --packages="astyle hdf5 netcdf sundials p4est trilinos dealii"
 ```
