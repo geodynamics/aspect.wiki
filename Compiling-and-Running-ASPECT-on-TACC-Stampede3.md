@@ -16,7 +16,7 @@ Portions of the text and formatting below were taken directly from the instructi
 ## Overview
 Please note that many parts of the documentation have changed from the instructions on the original Stampede and Stampede2. Even if you have set up ASPECT before, please follow all sections of this document to make sure your current setup is installed and configured correctly.
 
-Also note that the instructions below so far refer strictly to installation on the Stampede3 SKX nodes.
+Also note that the instructions below so far refer strictly to installation on the Stampede3 SKX and ICX nodes. If you have experience with the SPR nodes, please update this guide.
 
 ## Account 
 
@@ -35,15 +35,15 @@ Many of the packages required by ASPECT (Trilinos, p4est, HDF5, NetCDF) can be a
 Add the following lines to the file `.bashrc` in your home directory:
 ```
 module purge
-module load intel/24.0 impi/21.11 autotools/1.3 xalt/3.0. TACC netcdf/4.9.2 p4est/2.8.5 trilinos/15.0.0 phdf5/1.14.3
+module load intel/24.0 impi/21.11 autotools/1.3 xalt/3.0. TACC netcdf/4.9.2 p4est/2.8.5 trilinos/15.0.0 phdf5/1.14.3 boost/1.85.0
 ```
 
 Now log out and log in again to Stampede. If you run the command `module list` you should see the following output:
 
 ```
 Currently Loaded Modules (order may vary):
-  1) intel/24.0   3) autotools/1.3   5) xalt/3.0.1   7) netcdf/4.9.2   9) trilinos/15.0.0
-  2) impi/21.11   4) phdf5/1.14.4    6) TACC         8) p4est/2.8.5   
+  1) intel/24.0   3) autotools/1.4   5) xalt/3.1.1   7) hdf5/1.14.4    9) phdf5/1.14.3  11) trilinos/15.0.0
+  2) impi/21.11   4) cmake/3.31.5    6) TACC         8) netcdf/4.9.2  10) p4est/2.8.5   12) boost/1.85.0   
 
 ```
 
@@ -63,7 +63,7 @@ This command will (possibly after a little wait) open a new terminal on an inter
 
 3. Download and configure deal.II in the directory using `candi`:
 
-Below we install a development version of deal.II. If you prefer a stable release (e.g. 9.5.2) set `STABLE_BUILD=true` and `DEAL_II_VERSION=v9.5.2`.
+Below we install version 9.5.2 of deal.II. If you prefer a development version set `STABLE_BUILD=true` and `DEAL_II_VERSION=master`, although there may be incompatibilities between future deal.II versions and the available compilers.
 
 ```
 cd $WORK2/software
@@ -77,7 +77,7 @@ NATIVE_OPTIMIZATIONS=OFF
 BUILD_EXAMPLES=OFF
 USE_DEAL_II_CMAKE_MPI_COMPILER=OFF
 
-DEAL_II_CONFOPTS="-D DEAL_II_COMPILER_HAS_RESTRICT_KEYWORD=no -D DEAL_II_WITH_COMPLEX_VALUES=OFF -D DEAL_II_COMPONENT_EXAMPLES=OFF -D DEAL_II_WITH_64BIT_INDICES=ON -D DEAL_II_CXX_FLAGS='-Wno-tautological-constant-compare -Wno-deprecated-declarations -march=native'"
+DEAL_II_CONFOPTS="-D DEAL_II_COMPILER_HAS_RESTRICT_KEYWORD=no -D DEAL_II_WITH_COMPLEX_VALUES=OFF -D DEAL_II_COMPONENT_EXAMPLES=OFF -D DEAL_II_WITH_64BIT_INDICES=ON -D DEAL_II_CXX_FLAGS='-Wno-tautological-constant-compare -fno-finite-math-only -Wno-deprecated-declarations -march=native'"
 
 PACKAGES="load:dealii-prepare once:astyle once:sundials dealii"
 
@@ -88,19 +88,19 @@ TRILINOS_DIR=$TACC_TRILINOS_DIR
 HDF5_DIR=$TACC_HDF5_DIR
 NETCDF_DIR=$TACC_NETCDF_DIR
 
-DEAL_II_VERSION=master
+DEAL_II_VERSION=v9.5.2
 ```
 
 Now we can execute candi to install astyle, sundials and deal.II, we need to specify the platform as centos7 since candi does not recognize the Stampede3 operating system. We also have to add the configuration to your environment `$HOME/.bashrc` so that ASPECT can find deal.II automatically:
 
 ```
-./candi.sh --platform=deal.II-toolchain/platforms/supported/centos7.platform -j48 -p $WORK/software/deal.II-master
+./candi.sh --platform=deal.II-toolchain/platforms/supported/centos7.platform -j48 -p $WORK/software/deal.II-v9.5.2
 ```
 
 After this step is completed candi will print a path that we can `source`. Add it to `.bashrc`:
 
 ```
-echo ". $WORK/software/deal.II-master/configuration/enable.sh" >> $HOME/.bashrc
+echo ". $WORK/software/deal.II-v9.5.2/configuration/enable.sh" >> $HOME/.bashrc
 source $HOME/.bashrc
 ```
 
