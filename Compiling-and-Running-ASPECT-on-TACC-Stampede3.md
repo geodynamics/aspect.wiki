@@ -143,6 +143,8 @@ cd build
 cmake -D ASPECT_ADDITIONAL_CXX_FLAGS="-fno-finite-math-only" -D CMAKE_CXX_COMPILER=icpx ..
 make -j48
 ```
+If you are getting linker errors in your make step then run ``cmake -D ASPECT_ADDITIONAL_CXX_FLAGS="-fno-finite-math-only" ..``
+
 ## Submitting jobs via sbatch
 
 Any runs that require more than 4 nodes or multi-hour run times will require submitting jobs to a "normal" compute node (i.e., not development) to the Stampede3 job scheduler system (SLURM). This is accomplished by submitting a job script via the `sbatch` command. 
