@@ -9,8 +9,8 @@ In case the default instructions in the [manual](https://aspect-documentation.re
 
 Below are detailed installation instructions for specific platforms or clusters:
 
-- [Installation on MacOS](Installing-and-running-ASPECT-on-Mac-OS-X)
-- [Installation on ARM OSX](Installation-on-ARM-OSX)
+- [Installation on macOS (Intel Macs)](Installing-and-running-ASPECT-on-Mac-OS-X)
+- [Installation on macOS arm64 (M1–M4 Macs)](Installation-on-macOS-arm64-(Apple-Silicon))
 - [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede)
 - [Installation on TACC Stampede2](Compiling-and-Running-ASPECT-on-TACC-Stampede2)
 - [Installation on TACC Stampede3](Compiling-and-Running-ASPECT-on-TACC-Stampede3)
