@@ -2,7 +2,7 @@ This guide gives instructions on how to install ASPECT and its dependencies on m
 
 ## Prerequisites
 
-The only prerequisite needed is MPI, and the easiest way to get it on macOS is via Homebrew.
+The only prerequisites needed are CMake and MPI, and the easiest way to get them on macOS is via Homebrew.
 
 First, install Homebrew with:
 
@@ -10,10 +10,10 @@ First, install Homebrew with:
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-then you can install open-mpi with:
+then you can install CMake and Open MPI with:
 
 ```bash
-brew install open-mpi
+brew install cmake open-mpi
 ```
 
 For more information see [this](https://github.com/dealii/dealii/wiki/Apple-ARM-M1-OSX) deal.II Wiki page.
