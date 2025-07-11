@@ -58,7 +58,7 @@ cd $WORK2
 git clone https://github.com/geodynamics/aspect.git
 mkdir aspect-build
 cd aspect-build
-cmake -DASPECT_PRECOMPILE_HEADERS=OFF ../aspect
+cmake -DCMAKE_CXX_COMPILER=mpicxx -DASPECT_PRECOMPILE_HEADERS=OFF ../aspect
 make release
 make -j 50
 ```
