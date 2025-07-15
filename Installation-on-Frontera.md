@@ -11,8 +11,8 @@ Before you begin:
 - to connect: ``ssh your-tacc-user-id@frontera.tacc.utexas.edu``
 - do not work/compile on the login node, but submit an interactive job: ``idev -m 120``
 - using all available cores will require more memory than is available on development nodes, so we only use 28 cores to compile
-- use $SCRATCH or $WORK to compile and install, not $HOME (edit: earlier only $SCRATCH worked)
-- running binaries with MPI does not work (hang) unless you use ``ibrun``, for example``ibrun -n X ./aspect``, leaving out the ``-n X`` will use however many cores are available within this job
+- use $SCRATCH or $WORK to compile and install, not $HOME
+- running binaries with MPI will only work if you use ``ibrun``, for example``ibrun -n X ./aspect``, leaving out the ``-n X`` will use however many cores are available within this job
 - `ld.gold` seems to have issues linking deal.II, we use ld.bfd instead, by setting `-D DEAL_II_LINKER_FLAGS='-fuse-ld=bfd'`
 - Intel MKL lapack on Frontera is not automatically recognized by deal.II, that is why we set `-DDEAL_II_WITH_LAPACK=ON -D LAPACK_LIBRARIES='...'`
 
