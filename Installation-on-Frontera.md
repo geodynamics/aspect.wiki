@@ -34,7 +34,7 @@ echo "module reset;module load cmake intel/19.1.1 impi/19.0.9" >> $HOME/.bashrc
 Below we install a development version of deal.II. If you prefer a stable release (e.g. 9.5.2) set `STABLE_BUILD=true` and `DEAL_II_VERSION=v9.5.2`.
 
 ```
-cd $WORK2
+cd $WORK
 git clone https://github.com/dealii/candi.git
 cd candi
 echo "MKL=ON" > local.cfg
