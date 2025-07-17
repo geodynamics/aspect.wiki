@@ -18,7 +18,7 @@ brew install cmake open-mpi
 
 For more information see [this](https://github.com/dealii/dealii/wiki/Apple-ARM-M1-OSX) deal.II Wiki page.
 
-## 1. Set up system and install deal.II
+## 1. Install deal.II
 
 Install deal.II and its dependencies with candi:
 
