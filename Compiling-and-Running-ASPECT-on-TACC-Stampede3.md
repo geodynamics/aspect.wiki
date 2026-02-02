@@ -63,7 +63,7 @@ This command will (possibly after a little wait) open a new terminal on an inter
 
 3. Download and configure deal.II in the directory using `candi`:
 
-Below we install version 9.5.2 of deal.II. If you prefer a development version set `STABLE_BUILD=true` and `DEAL_II_VERSION=master`, although there may be incompatibilities between future deal.II versions and the available compilers.
+Below we install version 9.6.0 of deal.II. If you prefer a development version set `STABLE_BUILD=true` and `DEAL_II_VERSION=master`, although there may be incompatibilities between future deal.II versions and the available compilers.
 
 ```
 cd $WORK2/software
@@ -88,13 +88,13 @@ TRILINOS_DIR=$TACC_TRILINOS_DIR
 HDF5_DIR=$TACC_HDF5_DIR
 NETCDF_DIR=$TACC_NETCDF_DIR
 
-DEAL_II_VERSION=v9.5.2
+DEAL_II_VERSION=v9.6.0
 ```
 
 Now we can execute candi to install astyle, sundials and deal.II, we need to specify the platform as centos7 since candi does not recognize the Stampede3 operating system. We also have to add the configuration to your environment `$HOME/.bashrc` so that ASPECT can find deal.II automatically:
 
 ```
-./candi.sh --platform=deal.II-toolchain/platforms/supported/centos7.platform -j48 -p $WORK/software/deal.II-v9.5.2
+./candi.sh --platform=deal.II-toolchain/platforms/supported/centos7.platform -j48 -p $WORK/software/deal.II-v9.6.0
 ```
 
 After this step is completed candi will print a path that we can `source`. Add it to `.bashrc`:
