@@ -100,7 +100,7 @@ Now we can execute candi to install astyle, sundials and deal.II, we need to spe
 After this step is completed candi will print a path that we can `source`. Add it to `.bashrc`:
 
 ```
-echo ". $WORK/software/deal.II-v9.5.2/configuration/enable.sh" >> $HOME/.bashrc
+echo ". $WORK/software/deal.II-v9.6.0/configuration/enable.sh" >> $HOME/.bashrc
 source $HOME/.bashrc
 ```
 
