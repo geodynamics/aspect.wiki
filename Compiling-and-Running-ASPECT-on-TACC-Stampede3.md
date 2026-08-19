@@ -152,6 +152,12 @@ ASP="$WORK2/software/aspect/build/aspect-release"
 ibrun $ASP aspect_model_1.prm
 ```
 
+## In case things do not work
+
+1. If deal.II fails to compile, double-check the output of `module list` and the contents of `local.cfg`.
+   If the problem persists, open an issue in the ASPECT GitHub repository and attach the output of `module list`, the `local.cfg` file, and the error message.
+2. If ASPECT fails to compile, open an issue in the ASPECT GitHub repository and attach the output of `module list`, the `detailed.log` file from the ASPECT build directory, and the error message.
+3. If you encounter runtime issues, attach the `.prm` file for the ASPECT case, the error message, and the `log.txt` file from the case output directory.
 
 
 
