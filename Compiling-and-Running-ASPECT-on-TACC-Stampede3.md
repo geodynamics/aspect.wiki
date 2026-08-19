@@ -1,6 +1,7 @@
 
 ## Authors
 Ryan Stoner <ryankstoner@gmail.com> @ryanstoner1, Rene Gassmoeller, @gassmoeller
+Haoyuan Li <hylli@ucdavis.edu> @lhy11009
 
 Portions of the text and formatting below were taken directly from the instructions for [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede) written by Sarah Stamps, Jonathan Perry-Houts and Eric Heien, [Installation on TACC Stampede2](Compiling-and-Running-ASPECT-on-TACC-Stampede2) written by John Naliboff, Haoyuan Li, and Juliane Dannberg, and [Installation on TACC Frontera](https://github.com/geodynamics/aspect/wiki/Installation-on-Frontera) by Timo  Heister and Rene Gassmoeller.
 
@@ -35,15 +36,16 @@ Many of the packages required by ASPECT (Trilinos, p4est, HDF5, NetCDF) can be a
 Add the following lines to the file `.bashrc` in your home directory:
 ```
 module purge
-module load intel/24.0 impi/21.11 autotools/1.3 xalt/3.0. TACC netcdf/4.9.2 p4est/2.8.5 trilinos/15.0.0 phdf5/1.14.3 boost/1.85.0
+module load intel/26.0 netcdf/4.10.0 p4est/2.8.7 trilinos/16.2.1 phdf5/1.14.6 boost/1.86.0
 ```
 
 Now log out and log in again to Stampede. If you run the command `module list` you should see the following output:
 
 ```
-Currently Loaded Modules (order may vary):
-  1) intel/24.0   3) autotools/1.4   5) xalt/3.1.1   7) hdf5/1.14.4    9) phdf5/1.14.3  11) trilinos/15.0.0
-  2) impi/21.11   4) cmake/3.31.5    6) TACC         8) netcdf/4.9.2  10) p4est/2.8.5   12) boost/1.85.0   
+
+Currently Loaded Modules:
+  1) autotools/1.4   3) xalt/3.1.1       5) TACC         7) impi/21.18     9) trilinos/16.2.1  11) p4est/2.8.7
+  2) cmake/4.1.1     4) python/3.12.11   6) intel/26.0   8) boost/1.86.0  10) netcdf/4.10.0    12) phdf5/1.14.6
 
 ```
 
@@ -88,13 +90,13 @@ TRILINOS_DIR=$TACC_TRILINOS_DIR
 HDF5_DIR=$TACC_HDF5_DIR
 NETCDF_DIR=$TACC_NETCDF_DIR
 
-DEAL_II_VERSION=v9.6.0
+DEAL_II_VERSION=v9.7.0
 ```
 
 Now we can execute candi to install astyle, sundials and deal.II, we need to specify the platform as centos7 since candi does not recognize the Stampede3 operating system. We also have to add the configuration to your environment `$HOME/.bashrc` so that ASPECT can find deal.II automatically:
 
 ```
-./candi.sh --platform=deal.II-toolchain/platforms/supported/centos7.platform -j48 -p $WORK/software/deal.II-v9.6.0
+./candi.sh --platform=deal.II-toolchain/platforms/supported/centos7.platform -j48 -p $WORK/software/deal.II-v9.7.0
 ```
 
 After this step is completed candi will print a path that we can `source`. Add it to `.bashrc`:
@@ -104,26 +106,7 @@ echo ". $WORK/software/deal.II-v9.6.0/configuration/enable.sh" >> $HOME/.bashrc
 source $HOME/.bashrc
 ```
 
-4. Fix include directory MPI version (for ASPECT versions 2.5.0, ASPECT 2.6.0 does not need this step).
-
-The latest intel MPI information isn't correctly included in deal.II. We need to manually edit this information in _config.h_ for ASPECT to compile.
-
-```
-cd $WORK/software/deal.II-master/deal.II-master/include/deal.II/base
-```
-Replace the lines (450-451)
- 
-```
-#  define DEAL_II_MPI_VERSION_MAJOR 
-#  define DEAL_II_MPI_VERSION_MINOR 
-```
-with
-```
-#  define DEAL_II_MPI_VERSION_MAJOR 3
-#  define DEAL_II_MPI_VERSION_MINOR 1
-```
-
-5. Download, configure and install ASPECT version
+4. Download, configure and install ASPECT version
 
 Download:
 ```
@@ -131,19 +114,19 @@ cd $WORK2/software
 git clone https://github.com/geodynamics/aspect.git
 cd aspect
 ```
-Switch to the 2.5 release branch (if using ASPECT 2.5):
+Switch to the 3.0 release branch (if using ASPECT 3.0):
 ```
-git checkout -b aspect-2.5 origin/aspect-2.5
+git checkout -b aspect-3.0 origin/aspect-3.0
 ```
 
 Configure and install ASPECT:
 ```
 mkdir build
 cd build
-cmake -D ASPECT_ADDITIONAL_CXX_FLAGS="-fno-finite-math-only" -D CMAKE_CXX_COMPILER=icpx ..
+cmake -D ASPECT_ADDITIONAL_CXX_FLAGS="-fno-finite-math-only -fp-model=precise" ..
 make -j48
 ```
-If you are getting linker errors in your make step then run ``cmake -D ASPECT_ADDITIONAL_CXX_FLAGS="-fno-finite-math-only" ..``
+The reason for having these additional flags is that we use the Intel compiler to compile ASPECT. It comes with some default optimizations, which we want to turn off with these additional flags and make the compiler work like gcc.
 
 ## Submitting jobs via sbatch
 
