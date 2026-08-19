@@ -1,6 +1,6 @@
 
 ## Authors
-Ryan Stoner <ryankstoner@gmail.com> @ryanstoner1, Rene Gassmoeller, @gassmoeller
+Ryan Stoner <ryankstoner@gmail.com> @ryanstoner1, Rene Gassmoeller @gassmoeller, 
 Haoyuan Li <hylli@ucdavis.edu> @lhy11009
 
 Portions of the text and formatting below were taken directly from the instructions for [Installation on TACC Stampede](Compiling-and-Running-ASPECT-on-TACC-Stampede) written by Sarah Stamps, Jonathan Perry-Houts and Eric Heien, [Installation on TACC Stampede2](Compiling-and-Running-ASPECT-on-TACC-Stampede2) written by John Naliboff, Haoyuan Li, and Juliane Dannberg, and [Installation on TACC Frontera](https://github.com/geodynamics/aspect/wiki/Installation-on-Frontera) by Timo  Heister and Rene Gassmoeller.
