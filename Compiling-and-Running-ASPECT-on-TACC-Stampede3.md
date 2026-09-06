@@ -36,7 +36,7 @@ Many of the packages required by ASPECT (Trilinos, p4est, HDF5, NetCDF) can be a
 Add the following lines to the file `.bashrc` in your home directory:
 ```
 module purge
-module load intel/26.0 netcdf/4.10.0 p4est/2.8.7 trilinos/16.2.1 phdf5/1.14.6 boost/1.86.0
+module load  autotools/1.4 cmake/4.1.1 TACC xalt/3.1.1 intel/26.0 impi/21.18 netcdf/4.10.0 p4est/2.8.7 phdf5/1.14.6  boost/1.86.0 trilinos
 ```
 
 Now log out and log in again to Stampede. If you run the command `module list` you should see the following output:
@@ -123,10 +123,14 @@ Configure and install ASPECT:
 ```
 mkdir build
 cd build
-cmake -D ASPECT_ADDITIONAL_CXX_FLAGS="-fno-finite-math-only -fp-model=precise" ..
+cmake -D ASPECT_ADDITIONAL_CXX_FLAGS="-fno-finite-math-only" ..
 make -j48
 ```
 The reason for having these additional flags is that we use the Intel compiler to compile ASPECT. It comes with some default optimizations, which we want to turn off with these additional flags and make the compiler work like gcc.
+If you get a linking error using the command above, specify the compiler manually by modifying the last line.
+```
+cmake -DCMAKE_CXX_COMPILER=/scratch/projects/compilers/intel26.0/mpi/2021.18/bin/mpicxx -DCMAKE_C_COMPILER=/scratch/projects/compilers/intel26.0/mpi/2021.18/bin/mpicc -D ASPECT_ADDITIONAL_CXX_FLAGS="-fno-finite-math-only" .. 
+```
 
 ## Submitting jobs via sbatch
 
