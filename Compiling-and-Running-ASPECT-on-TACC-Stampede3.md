@@ -65,7 +65,7 @@ This command will (possibly after a little wait) open a new terminal on an inter
 
 3. Download and configure deal.II in the directory using `candi`:
 
-Below we install version 9.6.0 of deal.II. If you prefer a development version set `STABLE_BUILD=true` and `DEAL_II_VERSION=master`, although there may be incompatibilities between future deal.II versions and the available compilers.
+Below we install version 9.7.0 of deal.II. If you prefer a development version set `STABLE_BUILD=true` and `DEAL_II_VERSION=master`, although there may be incompatibilities between future deal.II versions and the available compilers.
 
 ```
 cd $WORK2/software
@@ -102,7 +102,7 @@ Now we can execute candi to install astyle, sundials and deal.II, we need to spe
 After this step is completed candi will print a path that we can `source`. Add it to `.bashrc`:
 
 ```
-echo ". $WORK/software/deal.II-v9.6.0/configuration/enable.sh" >> $HOME/.bashrc
+echo ". $WORK/software/deal.II-v9.7.0/configuration/enable.sh" >> $HOME/.bashrc
 source $HOME/.bashrc
 ```
 
